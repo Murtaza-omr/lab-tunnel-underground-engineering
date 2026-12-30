@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this educational lab, please cite it as below."
+title: "LAB 65 — Tunnel & Underground Engineering Lab"
+authors:
+  - name: "Developer Mortada"
+    alias: "MURTAZA"
+version: "1.0.0"
+date-released: "2026-12-30"
+url: "https://murtaza-omr.github.io/lab-tunnel-underground-engineering/"
+license: MIT
+repository-code: "https://github.com/Murtaza-omr/lab-tunnel-underground-engineering"

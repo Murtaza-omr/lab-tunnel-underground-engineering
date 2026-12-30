@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 65 — مختبر هندسة الأنفاق والمنشآت تحت الأرض | Tunnel &amp; Underground Engineering Lab</title>
+<meta name="description" content="Interactive educational tunnel engineering lab: in-situ stress, Q/RMR rock-mass classification, TBM thrust/torque/advance, segmental lining hoop stress, Peck settlement trough, Goodman groundwater inflow, tunnel ventilation and strict convergence CSV regression. المطور مرتضى / Developer Mortada.">
+<style>
+:root{color-scheme:dark;--bg:#050b1d;--panel:rgba(13,30,64,.88);--panel2:rgba(10,24,52,.94);--ink:#e8f3ff;--mut:#a5c8ea;--em:#34d399;--sky:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--line:rgba(125,211,252,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -5%,#0d3a2e 0,transparent 60%),radial-gradient(900px 550px at 5% 0,#2a1650 0,transparent 55%),var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);z-index:0;transform:translate(-50%,-50%);left:50%;top:20%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 16px 110px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#0b2a4a;color:#fff;padding:8px 14px;border-radius:10px;z-index:70}
+.skip:focus{top:8px}
+nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);position:sticky;top:8px;z-index:50;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;background:rgba(8,20,44,.9);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.navlinks{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+#langBtn{flex:0 0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:.92rem;white-space:nowrap}
+nav a:hover,nav a:focus{background:rgba(56,189,248,.18)}
+.btn{cursor:pointer;border:1px solid rgba(52,211,153,.55);color:#04160f;font-weight:700;border-radius:12px;padding:9px 16px;min-height:44px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 6s linear infinite;position:relative;overflow:hidden;font:inherit;white-space:nowrap;transition:filter .15s ease,transform .15s ease,opacity .15s ease}
+.btn.ghost{background:rgba(14,32,66,.92);color:var(--ink);border-color:var(--line)}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);filter:brightness(.95)}
+.btn:disabled{opacity:.45;cursor:not-allowed;animation:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.chip{transition:background .15s ease,transform .15s ease,border-color .15s ease}
+.chip:hover{border-color:var(--em);background:rgba(20,50,90,.95)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes flow{to{background-position:240% 0}}
+.hero{margin-top:16px}
+.mz-scene{height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#134e4a,#123a5e 45%,#07122b 78%);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mz-scene canvas{width:100%;height:100%;display:block}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;margin:18px 0 6px;background:linear-gradient(100deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 8px}
+.credit{font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 2px;color:var(--sky);font-size:.88rem;background:rgba(14,32,66,.7)}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(80,55,5,.35);border-radius:14px;padding:12px 16px;margin:14px 0}
+.card{scroll-margin-top:96px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin:22px 0;backdrop-filter:blur(10px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(190,230,255,.08)}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:240% 100%;animation:flow 8s linear infinite}
+.card h2{margin:0 0 6px;font-size:1.45rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ic{width:34px;height:34px;flex:0 0 34px;color:var(--em);animation:bob 3.2s ease-in-out infinite;transition:transform .2s ease}
+.card h2:hover .ic{animation:none;transform:scale(1.15) rotate(-4deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.note{color:var(--mut);margin:4px 0 14px}
+.eq{background:rgba(6,18,40,.85);border:1px dashed rgba(125,211,252,.45);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem;overflow-x:auto}
+.eq code{color:var(--sky);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+label.f{display:block;background:var(--panel2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 12px}
+label.f span{display:block;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+label.f input,label.f select{width:100%;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;min-height:44px}
+label.f input:hover,label.f select:hover,textarea:hover{border-color:rgba(125,211,252,.7)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)!important;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:16px}
+.out{background:linear-gradient(160deg,rgba(6,40,34,.9),rgba(10,24,52,.95));border:1px solid rgba(52,211,153,.4);border-radius:14px;padding:12px 14px}
+.out .k{color:var(--mut);font-size:.9rem}
+.out .v{font-size:1.5rem;font-weight:800;color:var(--em);direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.out .u{color:var(--sky);font-size:.9rem;font-weight:600}
+.err{display:none;border:1px solid rgba(239,68,68,.6);background:rgba(80,10,10,.35);border-radius:12px;padding:10px 14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fca5a5;font-weight:600}
+.err.show{display:block}
+.status{margin-top:12px;color:var(--sky);font-weight:600;overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:.5s}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:240% 100%;animation:flow 6s linear infinite}
+.kpi .k{color:var(--mut);font-size:.88rem;min-height:2.6em}
+.kpi .v{font-size:1.5rem;font-weight:800;background:linear-gradient(100deg,var(--em),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;unicode-bidi:embed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi .u{color:var(--mut);font-size:.85rem}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 22px rgba(52,211,153,.28)}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:16px}
+.chartbox{background:var(--panel2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px}
+.chartbox h3{margin:0 0 8px;font-size:1rem}
+.chartbox canvas{width:100%;height:220px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:5px}
+.log{background:rgba(4,12,28,.9);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:10px 14px;margin-top:14px;max-height:180px;overflow-y:auto;font-size:.9rem}
+.log div{padding:3px 0;border-bottom:1px dashed rgba(125,211,252,.15)}
+.log div:last-child{border-bottom:none}
+.log time{color:var(--sky);direction:ltr;unicode-bidi:embed}
+textarea{width:100%;min-height:150px;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(10,24,52,.72);color:var(--mut)}
+footer a{color:var(--sky);display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;border-radius:8px}
+footer a:hover{background:rgba(56,189,248,.15)}
+#howto ol{padding-inline-start:22px}#howto li{margin:8px 0}
+.sab-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:80;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 32px rgba(239,68,68,.45);animation:bob 3s ease-in-out infinite;padding:0}
+.sab-fab:hover{filter:brightness(1.1)}
+.sab-fab .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.sab-fab .eye.l{left:17px}.sab-fab .eye.r{right:17px}
+.sab-fab .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:3px;top:4px;transition:transform .08s linear}
+.sab-panel{position:fixed;bottom:96px;inset-inline-end:18px;z-index:81;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));background:rgba(8,20,44,.97);border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.sab-panel.open{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sab-head .ball{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);position:relative;flex:0 0 38px}
+.sab-head .ball i{position:absolute;top:13px;width:7px;height:10px;background:#fff;border-radius:50%}
+.sab-head .ball i:first-child{left:10px}.sab-head .ball i:last-child{right:10px}
+.sab-head h3{margin:0;font-size:1.05rem;flex:1}
+.sab-close{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sab-close:hover{border-color:var(--em);background:rgba(56,189,248,.15)}
+.sab-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.msg.bot{background:rgba(14,32,66,.95);border:1px solid rgba(125,211,252,.3);align-self:flex-start}
+.msg.user{background:linear-gradient(120deg,rgba(52,211,153,.3),rgba(125,211,252,.3));border:1px solid rgba(52,211,153,.45);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+.chip{min-height:44px;cursor:pointer;border:1px solid var(--line);background:rgba(14,32,66,.9);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem}
+.sab-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.sab-form input{flex:1;min-width:0;background:#071633;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
+@media (max-width:560px){.wrap{padding:6px 10px 110px}.card{padding:11px 10px;margin:10px 0}.card h2{font-size:1.15rem;line-height:1.35}.ic{width:28px;height:28px;flex-basis:28px}.hero{margin-top:6px}.mz-scene{height:72px}h1{font-size:1.2rem;line-height:1.3;margin:6px 0 2px}.sub{font-size:.85rem;line-height:1.5;margin:0 0 4px}.credit{font-size:.8rem;line-height:1.45;margin:2px 0}.hero>p:not(.sub):not(.credit){margin:4px 0;line-height:1.4}.badge{font-size:.72rem;padding:1px 7px;margin:2px 1px}.warn{font-size:.8rem;line-height:1.45;padding:7px 10px;margin:8px 0}.note{font-size:.85rem;line-height:1.5;margin:2px 0 8px}.kpis{gap:8px;margin-top:8px}.kpi{padding:10px}.kpi .k{font-size:.8rem;line-height:1.4;min-height:2.2em}.kpi .v{font-size:1.28rem;line-height:1.3}.kpi .u{font-size:.78rem;line-height:1.35}nav{top:4px;padding:5px 8px}nav a{padding:8px}.sab-panel{inset-inline-end:12px;bottom:92px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<a class="skip" href="#dashboard" data-i18n="skip">تخطَّ إلى لوحة التحكم</a>
+<nav id="mainNav" aria-label="تنقّل LAB 65">
+<div class="navlinks">
+<a href="#dashboard" data-i18n="navDash">لوحة التحكم</a>
+<a href="#m1" data-i18n="nav1">الإجهاد الموقعي</a>
+<a href="#m2" data-i18n="nav2">تصنيف الصخر</a>
+<a href="#m3" data-i18n="nav3">حفر TBM</a>
+<a href="#m4" data-i18n="nav4">البطانة القطاعية</a>
+<a href="#m5" data-i18n="nav5">الهبوط السطحي</a>
+<a href="#m6" data-i18n="nav6">المياه الجوفية</a>
+<a href="#m7" data-i18n="nav7">التهوية</a>
+<a href="#m8" data-i18n="nav8">CSV التقارب</a>
+<a href="#howto" data-i18n="howTitle">طريقة الاستخدام</a>
+</div>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</nav>
+<header class="hero">
+<div class="mz-scene"><canvas id="heroCanvas" role="img" aria-label="مشهد نفق متحرك: حلقات بطانة قطاعية ورأس قطع TBM دوّار تحت طبقات أرض وحوض هبوط سطحي"></canvas></div>
+<h1 data-i18n="title">LAB 65 — مختبر هندسة الأنفاق والمنشآت تحت الأرض</h1>
+<p class="sub" data-i18n="subtitle">مختبر جامعي تفاعلي: ضغط الغطاء والإجهاد الموقعي، تصنيف الكتلة الصخرية Q وRMR، حفر TBM، البطانة القطاعية، هبوط Peck السطحي، تدفق Goodman للمياه الجوفية، تهوية النفق، ومراقبة التقارب من CSV — كلها محسوبة حياً في متصفحك.</p>
+<p class="credit"><span data-i18n="credit">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><span class="badge" data-i18n="badge1">حسابات حقيقية في المتصفح</span> <span class="badge" data-i18n="badge2">نماذج مبسّطة موسومة صراحة</span> <span class="badge" data-i18n="badge3">عيّنات اصطناعية موسومة</span> <span class="badge" data-i18n="badge4">عربي RTL / English LTR</span></p>
+<div class="warn" data-i18n="disclaimer">تعليمي فقط: هذا المختبر ليس تصميم نفق، ولا تقييم سلامة، ولا فحص مطابقة كود، ولا بديلاً عن مهندس مرخّص. كل النماذج مبسّطة وموسومة داخل كل قسم مع حدودها، ولا تُستخدم لاتخاذ قرارات حفر أو تدعيم أو سلامة حقيقية.</div>
+</header>
+<section class="card" id="dashboard" tabindex="-1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i18n="dashTitle">لوحة التحكم الحية — ١٤ مؤشراً</span></h2>
+<p class="note" data-i18n="dashNote">كل مؤشر محسوب حياً من مدخلاتك الحالية في الأقسام الثمانية. غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً؛ المدخل غير الصالح يُظهر — بدل نتيجة قديمة.</p>
+<div class="kpis" id="kpiGrid"></div>
+<div class="charts">
+<div class="chartbox"><h3 data-i18n="chartDash1">حوض هبوط Peck السطحي (mm مقابل الإزاحة m)</h3><canvas id="chartPeckDash" role="img" aria-label="رسم حوض الهبوط السطحي"></canvas></div>
+<div class="chartbox"><h3 data-i18n="chartDash2">الإجهاد وضغط الماء مع العمق (kPa)</h3><canvas id="chartStressDash" role="img" aria-label="رسم الإجهاد مع العمق"></canvas>
+<div class="legend"><span><i style="background:#34d399"></i>σv</span><span><i style="background:#7dd3fc"></i>σh</span><span><i style="background:#a78bfa"></i>u</span></div></div>
+<div class="chartbox"><h3 data-i18n="chartDash3">تقارب النفق من CSV (mm مقابل الأيام)</h3><canvas id="chartConvDash" role="img" aria-label="رسم التقارب مع الزمن"></canvas></div>
+</div>
+<div class="rowbtns">
+<button class="btn" id="expCsv" type="button" data-i18n="expCsv">تصدير النتائج CSV</button>
+<button class="btn ghost" id="expJson" type="button" data-i18n="expJson">تصدير JSON</button>
+</div>
+<h3 data-i18n="logTitle">سجل الأحداث</h3>
+<div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<section class="card" id="m1">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21v-6a7 7 0 0 1 14 0v6M12 3v4M8 5l2 3M16 5l-2 3"/></svg><span data-i18n="m1Title">١ · ضغط الغطاء والإجهاد الموقعي</span></h2>
+<p class="note" data-i18n="m1Note">نموذج مبسّط موسوم: وزن غطاء منتظم بلا تقوّس (arching) ولا طبقات ولا إجهاد تكتوني. σv عند التاج والمحور، σh=K0·σv بمعامل K0 تدخله أنت (K0 هنا على الإجهاد الكلي σv في هذا النموذج المبسّط، ثم σ′h=σh−u؛ ليس K0 مطبقاً على الإجهاد الفعال)، وضغط ماء مسامي هيدروستاتيكي من ارتفاع الماء فوق المحور، وإجهادات فعالة σ′=σ−u. القيم السالبة للإجهاد الفعال تعني أن مدخلاتك غير متسقة فيزيائياً في هذا النموذج — تُعرض كما هي للتعليم.</p>
+<div class="eq" tabindex="0"><code>z0=C+D/2 · σv=γ·z · σh=K0·σv · u=γw·Hw · σ′=σ−u · cover ratio=C/D</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inGamma">الوزن الحجمي للتربة/الصخر γ (kN/m³)</span><input id="gamma" type="number" step="any" value="20" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inCover">غطاء التربة فوق التاج C (m)</span><input id="cover" type="number" step="any" value="18" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inDiam">قطر النفق D (m)</span><input id="diam" type="number" step="any" value="6" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inK0">معامل ضغط الأرض الساكن K0 (–)</span><input id="k0" type="number" step="any" value="0.6" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inHeadAxis">ارتفاع الماء فوق محور النفق Hw (m)</span><input id="headAxis" type="number" step="any" value="12" aria-describedby="err1"></label>
+<label class="f"><span data-i18n="inGammaW">الوزن الحجمي للماء γw (kN/m³)</span><input id="gammaW" type="number" step="any" value="9.81" aria-describedby="err1"></label>
+</div>
+<div class="res" id="res1"></div><div class="err" id="err1" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart1">σv وσh وu مع العمق (kPa)</h3><canvas id="chartStress" role="img" aria-label="رسم الإجهاد مع العمق"></canvas>
+<div class="legend"><span><i style="background:#34d399"></i>σv</span><span><i style="background:#7dd3fc"></i>σh</span><span><i style="background:#a78bfa"></i>u</span></div></div></div>
+</section>
+
+<section class="card" id="m2">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20L9 6l4 7 3-5 4 12zM9 6l3 7M13 13l3-5"/></svg><span data-i18n="m2Title">٢ · تصنيف الكتلة الصخرية Q وRMR</span></h2>
+<p class="note" data-i18n="m2Note">نظام Q لبارتون بمعاملاته الستة كلها قابلة للتحرير ضمن نطاقاتها المنشورة، مع قاعدة بارتون الاسمية الموسومة: عند RQD≤10 تُستخدم قيمة اسمية 10 في النسبة (RQD_nom=10) حتى لا تنهار Q إلى صفر. وRMR بجمع تقييمات مكوّناته الستة بأعداد صحيحة فقط (نقاط تقييم صحيحة كما في النظام الأصلي؛ كل مكوّن تدخله أنت ضمن نطاقه، بلا جداول مخفية). التصنيفان تعليميان لفرز أولي فقط — لا يحددان تدعيماً ولا طريقة حفر، ولا يغنيان عن تحقيق موقعي.</p>
+<div class="eq" tabindex="0"><code>RQD_nom=10 if RQD≤10 else RQD (Barton nominal, labelled) · Q=(RQD_nom/Jn)·(Jr/Ja)·(Jw/SRF) · RMR=R1+R2+R3+R4+R5+R6 (integer ratings)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inRqd">RQD (%)</span><input id="rqd" type="number" step="any" value="75" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inJn">Jn عدد مجموعات الفواصل (–)</span><input id="jn" type="number" step="any" value="9" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inJr">Jr خشونة الفواصل (–)</span><input id="jr" type="number" step="any" value="2" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inJa">Ja تغيّر الفواصل (–)</span><input id="ja" type="number" step="any" value="2" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inJw">Jw عامل الماء (–)</span><input id="jw" type="number" step="any" value="0.66" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inSrf">SRF عامل تخفيف الإجهاد (–)</span><input id="srf" type="number" step="any" value="2.5" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR1">RMR ‏R1 قوة الصخر السليم (0–15)</span><input id="rmr1" type="number" step="1" value="7" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR2">RMR ‏R2 تقييم RQD ‏(0–20)</span><input id="rmr2" type="number" step="1" value="13" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR3">RMR ‏R3 تباعد الفواصل (0–20)</span><input id="rmr3" type="number" step="1" value="10" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR4">RMR ‏R4 حالة الفواصل (0–30)</span><input id="rmr4" type="number" step="1" value="20" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR5">RMR ‏R5 المياه الجوفية (0–15)</span><input id="rmr5" type="number" step="1" value="7" aria-describedby="err2"></label>
+<label class="f"><span data-i18n="inR6">RMR ‏R6 تعديل الاتجاه (−12–0)</span><input id="rmr6" type="number" step="1" value="-5" aria-describedby="err2"></label>
+</div>
+<div class="res" id="res2"></div><div class="err" id="err2" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart2">نسب Q الثلاث (مقياس لوغاريتمي)</h3><canvas id="chartQ" role="img" aria-label="رسم نسب نظام Q"></canvas></div></div>
+</section>
+
+<section class="card" id="m3">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span data-i18n="m3Title">٣ · حفر TBM: دفع وعزم وقدرة وتقدّم</span></h2>
+<p class="note" data-i18n="m3Note">مبسّط موسوم: قوة دفع من ضغط وجه منتظم F=p·A (بلا احتكاك درع ولا دفع أسطوانات مفصّل)، وعزم T=k·D³ بمعامل k تجريبي تدخله أنت (يختلف بشدة مع الجيولوجيا وتصميم رأس القطع)، وقدرة عمود P=2πNT/60، وتقدّم من اختراق×دوران×استغلال×ساعات، وحجم مخلفات بمعامل انتفاخ، وطاقة نوعية أثناء القطع الفعلي فقط.</p>
+<div class="eq" tabindex="0"><code>A=πDe²/4 · F=p·A · T=k·De³ · P=2πNT/60 · advance_cut=pen·N·60/1000 m/h · advance_day=pen·N·60/1000×(util/100)×hoursDay m/day</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inDe">قطر الحفر De (m)</span><input id="de" type="number" step="any" value="6.4" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inPface">ضغط الوجه p (kPa)</span><input id="pFace" type="number" step="any" value="180" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inKtorque">معامل العزم التجريبي k ‏(kN·m/m³) — مدخل موسوم</span><input id="kTorque" type="number" step="any" value="12" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inRpm">سرعة رأس القطع N (rpm)</span><input id="rpm" type="number" step="any" value="4" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inPen">الاختراق لكل دورة (mm/rev)</span><input id="pen" type="number" step="any" value="8" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inUtil">استغلال الحفر (%)</span><input id="util" type="number" step="any" value="35" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inHours">ساعات العمل باليوم (h/day)</span><input id="hoursDay" type="number" step="any" value="20" aria-describedby="err3"></label>
+<label class="f"><span data-i18n="inBulking">معامل انتفاخ المخلفات (–)</span><input id="bulking" type="number" step="any" value="1.6" aria-describedby="err3"></label>
+</div>
+<div class="res" id="res3"></div><div class="err" id="err3" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart3">التقدّم اليومي مقابل سرعة رأس القطع (m/day)</h3><canvas id="chartTbm" role="img" aria-label="رسم التقدّم مقابل السرعة"></canvas></div></div>
+</section>
+
+<section class="card" id="m4">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M12 4v3.5M19 9l-3 1.7M17 18.5L14.5 16M7 18.5L9.5 16M5 9l3 1.7"/></svg><span data-i18n="m4Title">٤ · البطانة القطاعية (مبسّط موسوم)</span></h2>
+<p class="note" data-i18n="m4Note">ضغط أرضي مبسّط موسوم تختار نموذجه: ارتخاء Terzaghi بارتفاع ارتخاء α·D (α معامل تجريبي تدخله) أو حمل غطاء كامل γ·z0. إجهاد طوقي لحلقة رقيقة σ=pR/t، وفحص انحناء مبسّط موسوم بعزم بيضوية M=β·p·R² (β تجريبي تدخله) وإجهاد M/S، وعامل أمان تعليمي fck/σmax فقط — ليس تصميم قطاعات ولا فحص فواصل/براغي/حشو.</p>
+<div class="eq" tabindex="0"><code>p=γ·α·D (Terzaghi loosening, labelled) | p=γ·z0 (full) · N=pR · σ_hoop=pR/t · M=βpR² · S=t²/6</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inModel">نموذج الضغط الأرضي</span><select id="linModel" aria-describedby="err4"><option value="terzaghi" data-i18n="optTerzaghi">ارتخاء Terzaghi المبسّط (α·D)</option><option value="full" data-i18n="optFull">حمل غطاء كامل (γ·z0)</option></select></label>
+<label class="f"><span data-i18n="inAlpha">معامل الارتخاء التجريبي α (–) — مدخل موسوم</span><input id="alphaLoose" type="number" step="any" value="0.9" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inRlin">نصف قطر خط منتصف البطانة R (m)</span><input id="rLin" type="number" step="any" value="3" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inTlin">سماكة القطاع t (m)</span><input id="tLin" type="number" step="any" value="0.3" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inBeta">معامل عزم البيضوية التجريبي β (–) — مدخل موسوم</span><input id="betaBend" type="number" step="any" value="0.05" aria-describedby="err4"></label>
+<label class="f"><span data-i18n="inFck">مقاومة خرسانة القطاع fck (MPa)</span><input id="fck" type="number" step="any" value="40" aria-describedby="err4"></label>
+</div>
+<div class="res" id="res4"></div><div class="err" id="err4" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart4">إجهادات البطانة (MPa)</h3><canvas id="chartLin" role="img" aria-label="رسم إجهادات البطانة"></canvas></div></div>
+</section>
+
+<section class="card" id="m5">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8c4 0 6 6 10 6s6-6 10-6M5 21v-6a7 7 0 0 1 14 0v6"/></svg><span data-i18n="m5Title">٥ · الهبوط السطحي Peck</span></h2>
+<p class="note" data-i18n="m5Note">حوض غاوسي تجريبي (Peck): فقد الحجم VL نسبة مئوية من مساحة مقطع الحفر A=πD²/4 المحسوبة من D في القسم ١ (ليست De)، وعرض حوض i=K·z0 بمعامل K تجريبي تدخله (يختلف مع نوع التربة). تحذير معقولية يظهر إذا صار Smax كبيراً مقارنة بالقطر/الغطاء أو i أصغر من نصف القطر. يقدّر هبوطاً سطحياً فقط — لا أضرار مبانٍ ولا انفعالات أفقية ولا هبوطاً طويل الأمد/توحيداً.</p>
+<div class="eq" tabindex="0"><code>A=πD²/4 (from D) · Smax=(VL/100)·A/(√(2π)·i) · i=K·z0 · S(x)=Smax·exp(−x²/2i²) · slope_max=Smax·e^(−1/2)/i</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inVl">فقد الحجم VL (%)</span><input id="vl" type="number" step="any" value="1.5" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inKtr">معامل عرض الحوض التجريبي K (–) — مدخل موسوم</span><input id="kTrough" type="number" step="any" value="0.5" aria-describedby="err5"></label>
+<label class="f"><span data-i18n="inXoff">إزاحة نقطة الفحص عن المحور x (m)</span><input id="xOff" type="number" step="any" value="10" aria-describedby="err5"></label>
+</div>
+<div class="res" id="res5"></div><div class="err" id="err5" role="alert"></div><div class="status" id="warn5" role="status"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart5">منحنى الهبوط الغاوسي (mm)</h3><canvas id="chartPeck" role="img" aria-label="رسم منحنى الهبوط"></canvas></div></div>
+</section>
+
+<section class="card" id="m6">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c3 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 3-6.5 6-11z"/></svg><span data-i18n="m6Title">٦ · تدفق المياه الجوفية Goodman</span></h2>
+<p class="note" data-i18n="m6Note">حل Goodman التحليلي لتدفق ثابت نحو نفق دائري في وسط متجانس متساوي النفاذية بلا حدود تغذية قريبة. يُشترط H أكبر من r (منسوب الماء فوق التاج) وإلا رُفض الحساب، وبذلك يبقى ln(2H/r) أكبر من ln 2 بعيداً عن تفرد ln→0 عند H=r/2. تحذير حدود: النتيجة حساسة جداً لـk (مراتب عشرية) ولا تمثل فواصل/كسوراً منفصلة ولا تدفقاً عابراً ولا تأثير بطانة/حشو — تقدير تعليمي لمرتبة الحجم فقط.</p>
+<div class="eq" tabindex="0"><code>Q=2πkH/ln(2H/r) per metre · requires H&gt;r (so ln(2H/r)&gt;ln 2, away from the ln→0 singularity)</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inKperm">النفاذية k (m/s) — مثال 0.000001</span><input id="kPerm" type="number" step="any" value="0.000001" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inHgood">ارتفاع الماء فوق محور النفق H (m)</span><input id="hGood" type="number" step="any" value="12" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inRtun">نصف قطر النفق r (m)</span><input id="rTun" type="number" step="any" value="3" aria-describedby="err6"></label>
+<label class="f"><span data-i18n="inLenTun">طول النفق للإجمالي (m)</span><input id="lenTun" type="number" step="any" value="1000" aria-describedby="err6"></label>
+</div>
+<div class="res" id="res6"></div><div class="err" id="err6" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart6">التدفق لكل متر مقابل H (m³/day/m)</h3><canvas id="chartGood" role="img" aria-label="رسم التدفق مقابل ارتفاع الماء"></canvas></div></div>
+</section>
+
+<section class="card" id="m7">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h14a3 3 0 1 1-3 3M4 16h6a2.5 2.5 0 1 1-2.5 2.5"/></svg><span data-i18n="m7Title">٧ · تهوية النفق</span></h2>
+<p class="note" data-i18n="m7Note">مبسّط موسوم: هواء نقي = عمال×معدل فردي + قدرة ديزل×معدل تخفيف (المعدلان مدخلان موسومان تدخلهما حسب لوائح موقعك — لا توجد قيم كود مخفية هنا)، وسرعة هواء في مقطع النفق، وفقد ضغط Atkinson ‏p=R·Q² بمقاومة R تدخلها، وقدرة مروحة بكفاءة تدخلها. لا يشمل غازات تفجير/غبار سيليكا/حرارة/تسرب مجرى.</p>
+<div class="eq" tabindex="0"><code>Q=n_w·q_w+P_diesel·q_d · v=Q/A · p=R·Q² (Atkinson) · P_fan=Q·p/η</code></div>
+<div class="grid">
+<label class="f"><span data-i18n="inWorkers">عدد العمال تحت الأرض (–)</span><input id="workers" type="number" step="1" value="30" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inQworker">معدل هواء لكل عامل (m³/s) — مدخل موسوم</span><input id="qWorker" type="number" step="any" value="0.08" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inDiesel">قدرة معدات الديزل العاملة (kW)</span><input id="dieselKw" type="number" step="any" value="600" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inQdiesel">معدل تخفيف الديزل (m³/s/kW) — مدخل موسوم</span><input id="qDiesel" type="number" step="any" value="0.04" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inAreaTun">مساحة مقطع النفق للتهوية (m²)</span><input id="areaTun" type="number" step="any" value="28.3" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inRatk">مقاومة Atkinson ‏R ‏(Pa/(m³/s)²) — مدخل موسوم</span><input id="rAtk" type="number" step="any" value="0.15" aria-describedby="err7"></label>
+<label class="f"><span data-i18n="inEtaFan">كفاءة المروحة η (%)</span><input id="etaFan" type="number" step="any" value="70" aria-describedby="err7"></label>
+</div>
+<div class="res" id="res7"></div><div class="err" id="err7" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart7">منحنى Atkinson ‏p=R·Q² ونقطة التشغيل (Pa)</h3><canvas id="chartVent" role="img" aria-label="رسم فقد الضغط مقابل التدفق"></canvas></div></div>
+</section>
+
+<section class="card" id="m8">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18H5zM5 9h14M12 9v12M8 15h8"/></svg><span data-i18n="m8Title">٨ · مراقبة التقارب — استيراد CSV صارم</span></h2>
+<p class="note" data-i18n="m8Note">الصق قياسات تقارب بصيغة دقيقة: رأس time_days,convergence_mm ثم صفوف أرقام، بترتيب زمني متزايد صارماً (حد ٥٠٠٠ صف و٢٠٠KB ومدى زمني لا يقل عن ٠٫٠٠١ يوم، وتجريد BOM تلقائياً، وتحرير النص يعيد التحليل فوراً، بلا تحويل صامت — الصف المشوّه يُرفض برقم سطره). انحدار خطي بمربعات صغرى مع R² ومعدل تقارب أخير. العيّنة المحمّلة عند الفتح اصطناعية موسومة بوضوح وليست قياساً حقيقياً.</p>
+<div class="eq" tabindex="0"><code>time_days,convergence_mm · OLS slope/intercept · R² · recent rate = slope of last ≤5 points</code></div>
+<p class="status" id="csvOrigin"></p>
+<textarea id="csvText" aria-label="بيانات CSV للتقارب: رأس time_days,convergence_mm ثم صفوف زمن بالأيام وتقارب بالمليمتر" aria-describedby="csvOrigin err8" spellcheck="false"></textarea>
+<div class="rowbtns">
+<button class="btn" id="csvAnalyse" type="button" data-i18n="csvAnalyse">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-i18n="csvSample">حمّل العيّنة الاصطناعية الموسومة</button>
+<button class="btn ghost" id="csvFileBtn" type="button" data-i18n="csvFileLabel">استورد ملف CSV</button>
+<input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden tabindex="-1" aria-hidden="true">
+</div>
+<div class="res" id="res8"></div><div class="err" id="err8" role="alert"></div>
+<div class="charts"><div class="chartbox"><h3 data-i18n="chart8">التقارب وخط الانحدار (mm)</h3><canvas id="chartConv" role="img" aria-label="رسم التقارب وخط الانحدار"></canvas>
+<div class="legend"><span><i style="background:#34d399"></i><span data-i18n="lgPts">النقاط</span></span><span><i style="background:#a78bfa"></i><span data-i18n="lgFit">خط الانحدار</span></span></div></div></div>
+</section>
+
+<section class="card" id="howto">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="howTitle">طريقة الاستخدام</span></h2>
+<ol>
+<li data-i18n="how1">ابدأ بلوحة التحكم: ١٤ مؤشراً حياً من الأقسام الثمانية.</li>
+<li data-i18n="how2">عدّل الغطاء والقطر وK0 في القسم ١، ثم معاملات Q وRMR في القسم ٢ وشاهد التصنيف يتحدث.</li>
+<li data-i18n="how3">جرّب ضغط الوجه والاختراق في القسم ٣، ونموذجَي ضغط البطانة في القسم ٤ وقارن الإجهادات.</li>
+<li data-i18n="how4">مرّ على هبوط Peck وتدفق Goodman والتهوية — كل نموذج مبسّط موسوم بحدوده ومعاملاته التجريبية مدخلات ظاهرة.</li>
+<li data-i18n="how5">الصق قياسات تقاربك في القسم ٨ ثم اضغط «حلّل CSV»، أو أبقِ العيّنة الاصطناعية الموسومة، ثم صدّر النتائج CSV/JSON من اللوحة.</li>
+<li data-i18n="how6">اسأل صابونة AI (الكرة الحمراء) عن أي مؤشر أو قسم — أسئلة المختبر تجيب عنها محلياً من بياناتك الحية، والأسئلة العامة عبر خدمة صابونة.</li>
+</ol>
+<h3 data-i18n="refsTitle">مراجع وحدود النموذج</h3>
+<p class="note" data-i18n="refsNote">مراجع تعليمية: Barton وLien وLunde (1974) نظام Q؛ Bieniawski ‏RMR؛ Peck (1969) أحواض الهبوط؛ Goodman وآخرون تدفق الأنفاق؛ Terzaghi أحمال الصخر والارتخاء؛ Atkinson تهوية المناجم/الأنفاق. التفاصيل والحدود الكاملة في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع. لا نموذج هنا يطابق كوداً أو يصمم منشأً حقيقياً.</p>
+</section>
+
+<footer>
+<p><strong data-i18n="credit">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 65</p>
+<p><span data-i18n="contact">التواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" target="_blank" rel="noopener" data-i18n="labsPlatform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" target="_blank" rel="noopener" data-i18n="mortadaPlatform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-tunnel-underground-engineering" target="_blank" rel="noopener">GitHub</a></p>
+<p data-i18n="footNote">تعليمي فقط — ليس تصميم نفق ولا تقييم سلامة ولا مطابقة كود ولا بديل مهندس مرخّص.</p>
+</footer>
+</div>
+
+<button class="sab-fab" id="sabFab" type="button" aria-label="افتح مساعدة صابونة AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div class="sab-panel" id="sabPanel" role="dialog" aria-modal="false" aria-label="Sabouna AI">
+<div class="sab-head"><div class="ball" aria-hidden="true"><i></i><i></i></div><h3 data-i18n="sabName">صابونة AI</h3><button class="sab-close" id="sabClose" type="button" aria-label="أغلق صابونة AI">✕</button></div>
+<div class="sab-msgs" id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form class="sab-form" id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="رسالتك إلى صابونة AI"><button class="btn" id="sabSendBtn" type="submit" data-i18n="sabSend">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const L=(ar,en)=>lang==="ar"?ar:en;
+const EN={skip:"Skip to dashboard",navDash:"Dashboard",nav1:"In-situ stress",nav2:"Rock classification",nav3:"TBM excavation",nav4:"Segmental lining",nav5:"Surface settlement",nav6:"Groundwater",nav7:"Ventilation",nav8:"Convergence CSV",howTitle:"How to use",
+title:"LAB 65 — Tunnel & Underground Engineering Lab",subtitle:"Interactive university lab: cover pressure and in-situ stress, Q/RMR rock-mass classification, TBM excavation, segmental lining, Peck surface settlement, Goodman groundwater inflow, tunnel ventilation and convergence monitoring from CSV — all computed live in your browser.",
+credit:"المطور مرتضى / Developer Mortada",badge1:"Real in-browser calculations",badge2:"Simplified models explicitly labelled",badge3:"Synthetic samples labelled",badge4:"Arabic RTL / English LTR",
+disclaimer:"Educational only: this lab is not tunnel design, not a safety assessment, not a code-compliance check and not a substitute for a licensed engineer. Every model is simplified and labelled in its section with its limits; do not use it for real excavation, support or safety decisions.",
+dashTitle:"Live dashboard — 14 KPIs",dashNote:"Every KPI is computed live from your current inputs in the eight sections. Change any value and the dashboard and charts update at once; an invalid input shows — instead of a stale result.",
+chartDash1:"Peck settlement trough (mm vs offset m)",chartDash2:"Stress and pore pressure vs depth (kPa)",chartDash3:"Tunnel convergence from CSV (mm vs days)",expCsv:"Export results CSV",expJson:"Export JSON",logTitle:"Event log",
+m1Title:"1 · Cover pressure & in-situ stress",m1Note:"Labelled simplified model: uniform overburden weight with no arching, layering or tectonic stress. σv at crown and axis, σh=K0·σv with your K0 (K0 here acts on total σv in this simplified model, then σ′h=σh−u; it is not K0 applied to effective stress), hydrostatic pore pressure from head above the axis, effective stresses σ′=σ−u. Negative effective stress means your inputs are physically inconsistent in this model — shown as-is for teaching.",chart1:"σv, σh and u vs depth (kPa)",
+inGamma:"Unit weight of ground γ (kN/m³)",inCover:"Cover above crown C (m)",inDiam:"Tunnel diameter D (m)",inK0:"At-rest earth-pressure coefficient K0 (–)",inHeadAxis:"Water head above tunnel axis Hw (m)",inGammaW:"Unit weight of water γw (kN/m³)",
+m2Title:"2 · Rock-mass classification Q & RMR",m2Note:"Barton Q-system with all six parameters editable within their published ranges, with Barton's labelled nominal rule: when RQD≤10 a nominal 10 is used in the ratio (RQD_nom=10) so Q does not collapse to zero. RMR is the sum of its six component ratings as integers only (whole rating points as in the original system; each entered by you within its range, no hidden tables). Both are educational screening only — they do not set support or excavation method and do not replace site investigation.",chart2:"The three Q ratios (log scale)",
+inRqd:"RQD (%)",inJn:"Jn joint-set number (–)",inJr:"Jr joint roughness (–)",inJa:"Ja joint alteration (–)",inJw:"Jw water factor (–)",inSrf:"SRF stress-reduction factor (–)",
+inR1:"RMR R1 intact-rock strength (0–15)",inR2:"RMR R2 RQD rating (0–20)",inR3:"RMR R3 joint spacing (0–20)",inR4:"RMR R4 joint condition (0–30)",inR5:"RMR R5 groundwater (0–15)",inR6:"RMR R6 orientation adjustment (−12–0)",
+m3Title:"3 · TBM excavation: thrust, torque, power, advance",m3Note:"Labelled simplified: thrust from uniform face pressure F=p·A (no shield friction or detailed cylinder thrust), torque T=k·D³ with your empirical k (varies strongly with geology and cutterhead design), shaft power P=2πNT/60, advance from penetration×rpm×utilisation×hours, muck volume with bulking factor, specific energy during actual cutting only.",chart3:"Daily advance vs cutterhead speed (m/day)",
+inDe:"Excavation diameter De (m)",inPface:"Face pressure p (kPa)",inKtorque:"Empirical torque coefficient k (kN·m/m³) — labelled input",inRpm:"Cutterhead speed N (rpm)",inPen:"Penetration per revolution (mm/rev)",inUtil:"Excavation utilisation (%)",inHours:"Working hours per day (h/day)",inBulking:"Muck bulking factor (–)",
+m4Title:"4 · Segmental lining (simplified, labelled)",m4Note:"Labelled simplified ground pressure, your choice of model: Terzaghi loosening with loosening height α·D (α is your empirical input) or full overburden γ·z0. Thin-ring hoop stress σ=pR/t, labelled simplified bending check with ovalisation moment M=β·p·R² (β is your empirical input) and stress M/S, educational factor fck/σmax only — not segment design, no joint/bolt/grout checks.",chart4:"Lining stresses (MPa)",
+inModel:"Ground-pressure model",optTerzaghi:"Simplified Terzaghi loosening (α·D)",optFull:"Full overburden (γ·z0)",inAlpha:"Empirical loosening coefficient α (–) — labelled input",inRlin:"Lining centreline radius R (m)",inTlin:"Segment thickness t (m)",inBeta:"Empirical ovalisation-moment coefficient β (–) — labelled input",inFck:"Segment concrete strength fck (MPa)",
+m5Title:"5 · Peck surface settlement",m5Note:"Empirical Gaussian trough (Peck): volume loss VL is a percentage of the excavated cross-sectional area A=πD²/4 computed from D in section 1 (not De), trough width i=K·z0 with your empirical K (soil-dependent). A plausibility warning appears if Smax becomes large relative to diameter/cover or i falls below the radius. Estimates surface settlement only — no building damage, horizontal strain, or long-term/consolidation settlement.",chart5:"Gaussian settlement curve (mm)",
+inVl:"Volume loss VL (%)",inKtr:"Empirical trough-width coefficient K (–) — labelled input",inXoff:"Check-point offset from axis x (m)",
+m6Title:"6 · Goodman groundwater inflow",m6Note:"Goodman analytical steady flow to a circular tunnel in homogeneous isotropic ground with no nearby recharge boundary. H must exceed r (water level above the crown) or the calculation is refused, keeping ln(2H/r) above ln 2, away from the ln→0 singularity at H=r/2. Limit warning: the result is extremely sensitive to k (orders of magnitude) and does not represent discrete joints/fractures, transient flow, or lining/grout effects — an educational order-of-magnitude estimate only.",chart6:"Inflow per metre vs H (m³/day/m)",
+inKperm:"Permeability k (m/s) — e.g. 0.000001",inHgood:"Water head above tunnel axis H (m)",inRtun:"Tunnel radius r (m)",inLenTun:"Tunnel length for total (m)",
+m7Title:"7 · Tunnel ventilation",m7Note:"Labelled simplified: fresh air = workers×per-person rate + diesel power×dilution rate (both rates are labelled inputs you set to your site rules — no hidden code values here), air velocity in the tunnel section, Atkinson pressure loss p=R·Q² with your resistance R, fan power at your efficiency. Excludes blast gases, silica dust, heat and duct leakage.",chart7:"Atkinson curve p=R·Q² and operating point (Pa)",
+inWorkers:"Workers underground (–)",inQworker:"Air rate per worker (m³/s) — labelled input",inDiesel:"Operating diesel equipment power (kW)",inQdiesel:"Diesel dilution rate (m³/s/kW) — labelled input",inAreaTun:"Tunnel section area for ventilation (m²)",inRatk:"Atkinson resistance R (Pa/(m³/s)²) — labelled input",inEtaFan:"Fan efficiency η (%)",
+m8Title:"8 · Convergence monitoring — strict CSV import",m8Note:"Paste convergence readings in the exact form: header time_days,convergence_mm then numeric rows in strictly increasing time order (max 5000 rows, 200 KB and a time span of at least 0.001 day, BOM stripped automatically, editing the text re-analyses at once, no silent coercion — a malformed row is rejected with its line number). Ordinary-least-squares regression with R² and recent convergence rate. The sample loaded at open is synthetic, clearly labelled, and is not a real measurement.",chart8:"Convergence and regression line (mm)",
+csvAnalyse:"Analyse CSV",csvSample:"Load labelled synthetic sample",csvFileLabel:"Import CSV file",lgPts:"Points",lgFit:"Regression line",
+how1:"Start at the dashboard: 14 live KPIs from the eight sections.",how2:"Change cover, diameter and K0 in section 1, then Q and RMR parameters in section 2 and watch the classification update.",how3:"Try face pressure and penetration in section 3, and both lining pressure models in section 4, and compare stresses.",how4:"Work through Peck settlement, Goodman inflow and ventilation — each simplified model is labelled with its limits and its empirical coefficients are visible inputs.",how5:"Paste your convergence readings in section 8 then press Analyse CSV, or keep the labelled synthetic sample, then export results CSV/JSON from the dashboard.",how6:"Ask Sabouna AI (the red ball) about any KPI or section — lab questions are answered locally from your live data, general questions via the Sabouna service.",
+refsTitle:"References & model limits",refsNote:"Educational references: Barton, Lien & Lunde (1974) Q-system; Bieniawski RMR; Peck (1969) settlement troughs; Goodman et al. tunnel inflow; Terzaghi rock loads and loosening; Atkinson mine/tunnel ventilation. Full detail and limits in docs/MODEL_NOTES.md and docs/REFERENCES.md in the repository. No model here matches a code or designs a real structure.",
+contact:"Contact:",labsPlatform:"Unified labs platform",mortadaPlatform:"Mortada Platform",footNote:"Educational only — not tunnel design, not a safety assessment, not code compliance, not a substitute for a licensed engineer.",sabName:"صابونة AI",sabSend:"Send"};
+const AR={};
+document.querySelectorAll("[data-i18n]").forEach(el=>{AR[el.dataset.i18n]=el.textContent;});
+function fmt(v,d){if(v===null||v===undefined||!Number.isFinite(v))return"—";const a=Math.abs(v);if(a!==0&&(a<0.001||a>=1e7))return v.toExponential(3);return v.toLocaleString("en-US",{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});}
+/* input specs: id -> [min,max,arLabel,enLabel,section] */
+const SPECS={
+gamma:[5,35,"γ الوزن الحجمي","γ unit weight",1],cover:[1,200,"C الغطاء","C cover",1],diam:[1,20,"D القطر","D diameter",1],k0:[0.1,3,"K0","K0",1],headAxis:[0,200,"Hw ارتفاع الماء","Hw water head",1],gammaW:[9,10.5,"γw وزن الماء","γw water unit weight",1],
+rqd:[0,100,"RQD","RQD",2],jn:[0.5,20,"Jn","Jn",2],jr:[0.5,4,"Jr","Jr",2],ja:[0.75,20,"Ja","Ja",2],jw:[0.05,1,"Jw","Jw",2],srf:[0.5,400,"SRF","SRF",2],
+rmr1:[0,15,"R1","R1",2],rmr2:[0,20,"R2","R2",2],rmr3:[0,20,"R3","R3",2],rmr4:[0,30,"R4","R4",2],rmr5:[0,15,"R5","R5",2],rmr6:[-12,0,"R6","R6",2],
+de:[1,20,"De قطر الحفر","De excavation diameter",3],pFace:[0,1000,"p ضغط الوجه","p face pressure",3],kTorque:[0.1,100,"k معامل العزم","k torque coefficient",3],rpm:[0.1,20,"N سرعة رأس القطع","N cutterhead speed",3],pen:[0.1,50,"الاختراق لكل دورة","penetration per revolution",3],util:[1,100,"الاستغلال %","utilisation %",3],hoursDay:[1,24,"ساعات اليوم","hours per day",3],bulking:[1,2.5,"معامل الانتفاخ","bulking factor",3],
+alphaLoose:[0.1,3,"α معامل الارتخاء","α loosening coefficient",4],rLin:[0.5,15,"R نصف قطر البطانة","R lining radius",4],tLin:[0.05,2,"t سماكة القطاع","t segment thickness",4],betaBend:[0,0.5,"β معامل البيضوية","β ovalisation coefficient",4],fck:[10,100,"fck","fck",4],
+vl:[0.01,10,"VL فقد الحجم %","VL volume loss %",5],kTrough:[0.1,1.5,"K معامل الحوض","K trough coefficient",5],xOff:[0,200,"x الإزاحة","x offset",5],
+kPerm:[1e-12,1e-2,"k النفاذية","k permeability",6],hGood:[0.1,300,"H ارتفاع الماء","H water head",6],rTun:[0.5,15,"r نصف القطر","r radius",6],lenTun:[1,50000,"طول النفق","tunnel length",6],
+workers:[0,1000,"عدد العمال","workers",7],qWorker:[0.01,1,"معدل هواء العامل","per-worker air rate",7],dieselKw:[0,10000,"قدرة الديزل","diesel power",7],qDiesel:[0.001,0.5,"معدل تخفيف الديزل","diesel dilution rate",7],areaTun:[1,500,"مساحة المقطع","section area",7],rAtk:[0.0001,10,"R مقاومة Atkinson","R Atkinson resistance",7],etaFan:[10,100,"كفاءة المروحة %","fan efficiency %",7]};
+const SEC_IDS={1:["gamma","cover","diam","k0","headAxis","gammaW"],2:["rqd","jn","jr","ja","jw","srf","rmr1","rmr2","rmr3","rmr4","rmr5","rmr6"],3:["de","pFace","kTorque","rpm","pen","util","hoursDay","bulking"],4:["alphaLoose","rLin","tLin","betaBend","fck"],5:["vl","kTrough","xOff"],6:["kPerm","hGood","rTun","lenTun"],7:["workers","qWorker","dieselKw","qDiesel","areaTun","rAtk","etaFan"]};
+const INT_IDS=new Set(["rmr1","rmr2","rmr3","rmr4","rmr5","rmr6","workers"]);
+function readSec(sec){
+ const vals={},errs=[];
+ for(const id of SEC_IDS[sec]){
+  const el=$(id),raw=el.value.trim(),spec=SPECS[id];
+  const v=raw===""?NaN:Number(raw);
+  if(INT_IDS.has(id)&&Number.isFinite(v)&&!Number.isInteger(v)){
+   el.setAttribute("aria-invalid","true");
+   errs.push(L(spec[2]+" يجب أن يكون عدداً صحيحاً (نقاط تقييم/عدد أشخاص)",""+spec[3]+" must be a whole number (rating points / head count)"));
+  }else if(!Number.isFinite(v)||v<spec[0]||v>spec[1]){
+   el.setAttribute("aria-invalid","true");
+   errs.push(L(spec[2]+" يجب أن يكون رقماً منتهياً بين "+spec[0]+" و"+spec[1],spec[3]+" must be a finite number between "+spec[0]+" and "+spec[1]));
+  }else{el.removeAttribute("aria-invalid");vals[id]=v;}
+ }
+ return{vals,errs};
+}
+function showSec(sec,outs,errs){
+ const res=$("res"+sec),err=$("err"+sec);
+ if(errs&&errs.length){
+  res.innerHTML='<div class="out"><div class="k">'+L("غير صالح — لا نتائج","Invalid — no results")+'</div><div class="v">—</div></div>';
+  err.textContent=errs.join("\n");err.classList.add("show");return;
+ }
+ err.textContent="";err.classList.remove("show");
+ res.innerHTML=outs.map(o=>'<div class="out"><div class="k">'+o[0]+'</div><div class="v">'+o[1]+'</div><div class="u">'+(o[2]||"")+'</div></div>').join("");
+}
+const state={s1:null,s2:null,s3:null,s4:null,s5:null,s6:null,s7:null,s8:null};
+function qClass(q){
+ if(q<0.01)return L("رديء استثنائياً","exceptionally poor");if(q<0.1)return L("رديء للغاية","extremely poor");
+ if(q<1)return L("رديء جداً","very poor");if(q<4)return L("رديء","poor");if(q<10)return L("مقبول","fair");
+ if(q<40)return L("جيد","good");if(q<100)return L("جيد جداً","very good");if(q<400)return L("جيد للغاية","extremely good");
+ return L("جيد استثنائياً","exceptionally good");
+}
+function rmrClass(r){
+ if(r>=81)return L("I — جيد جداً","I — very good");if(r>=61)return L("II — جيد","II — good");
+ if(r>=41)return L("III — مقبول","III — fair");if(r>=21)return L("IV — رديء","IV — poor");
+ return L("V — رديء جداً","V — very poor");
+}
+function computeAll(){
+ /* 1 in-situ stress */
+ let r=readSec(1);
+ if(r.errs.length){state.s1=null;showSec(1,null,r.errs);}
+ else{const v=r.vals,z0=v.cover+v.diam/2,svC=v.gamma*v.cover,sv=v.gamma*z0,sh=v.k0*sv,u=v.gammaW*v.headAxis;
+  state.s1={...v,z0,svC,sv,sh,u,svEff:sv-u,shEff:sh-u,coverRatio:v.cover/v.diam};
+  showSec(1,[[L("عمق المحور z0","Axis depth z0"),fmt(z0,2),"m"],[L("σv عند التاج","σv at crown"),fmt(svC,1),"kPa"],
+  [L("σv عند المحور","σv at axis"),fmt(sv,1),"kPa"],[L("σh عند المحور","σh at axis"),fmt(sh,1),"kPa"],
+  [L("ضغط الماء المسامي u","Pore pressure u"),fmt(u,1),"kPa"],[L("σ′v الفعال","Effective σ′v"),fmt(sv-u,1),"kPa"],
+  [L("σ′h الفعال","Effective σ′h"),fmt(sh-u,1),"kPa"],[L("نسبة الغطاء/القطر C/D","Cover ratio C/D"),fmt(v.cover/v.diam,2),"–"]]);}
+ /* 2 Q / RMR */
+ r=readSec(2);
+ if(r.errs.length){state.s2=null;showSec(2,null,r.errs);}
+ else{const v=r.vals,rqdNom=v.rqd<=10?10:v.rqd,a=rqdNom/v.jn,b=v.jr/v.ja,c=v.jw/v.srf,q=a*b*c,rmr=v.rmr1+v.rmr2+v.rmr3+v.rmr4+v.rmr5+v.rmr6;
+  state.s2={...v,rqdNom,a,b,c,q,rmr};
+  showSec(2,[[L("RQD الاسمي المستخدم (10 عند RQD≤10)","Nominal RQD used (10 when RQD≤10)"),fmt(rqdNom,0),"%"],[L("RQD_nom/Jn حجم الكتلة","RQD_nom/Jn block size"),fmt(a,3),"–"],[L("Jr/Ja قوة القص بين الكتل","Jr/Ja inter-block shear"),fmt(b,3),"–"],
+  [L("Jw/SRF الإجهاد الفعال","Jw/SRF active stress"),fmt(c,4),"–"],[L("قيمة Q","Q value"),fmt(q,3),"–"],
+  [L("وصف Q","Q description"),qClass(q),""],[L("مجموع RMR","RMR total"),fmt(rmr,0),"–"],[L("فئة RMR","RMR class"),rmrClass(rmr),""]]);}
+ /* 3 TBM */
+ r=readSec(3);
+ if(r.errs.length){state.s3=null;showSec(3,null,r.errs);}
+ else{const v=r.vals,A=Math.PI*v.de*v.de/4,F=v.pFace*A,T=v.kTorque*Math.pow(v.de,3),P=2*Math.PI*v.rpm*T/60,
+  advI=v.pen*v.rpm*60/1000,advD=advI*(v.util/100)*v.hoursDay,insitu=A*advD,loose=insitu*v.bulking,se=P/(A*advI);
+  state.s3={...v,A,F,T,P,advI,advD,insitu,loose,se};
+  showSec(3,[[L("مساحة الوجه A","Face area A"),fmt(A,2),"m²"],[L("قوة الدفع F=p·A","Thrust F=p·A"),fmt(F,0),"kN"],
+  [L("العزم T=k·D³ (k تجريبي)","Torque T=k·D³ (empirical k)"),fmt(T,0),"kN·m"],[L("قدرة العمود P","Shaft power P"),fmt(P,0),"kW"],
+  [L("تقدّم أثناء القطع","Advance while cutting"),fmt(advI,3),"m/h"],[L("التقدّم اليومي","Daily advance"),fmt(advD,2),"m/day"],
+  [L("مخلفات في الموقع/يوم","In-situ muck / day"),fmt(insitu,1),"m³/day"],[L("مخلفات منتفخة/يوم","Loose muck / day"),fmt(loose,1),"m³/day"],
+  [L("طاقة نوعية أثناء القطع","Specific energy while cutting"),fmt(se,2),"kWh/m³"],[L("طاقة نوعية","Specific energy"),fmt(se*3.6,1),"MJ/m³"]]);}
+ /* 4 lining (needs section 1) */
+ r=readSec(4);
+ if(r.errs.length||!state.s1){state.s4=null;
+  showSec(4,null,r.errs.length?r.errs:[L("القسم ١ غير صالح — أصلحه أولاً (γ وD وz0 منه)","Section 1 is invalid — fix it first (γ, D, z0 come from there)")]);}
+ else{const v=r.vals,model=$("linModel").value,
+  p=model==="full"?state.s1.gamma*state.s1.z0:state.s1.gamma*v.alphaLoose*state.s1.diam,
+  N=p*v.rLin,hoop=p*v.rLin/v.tLin/1000,M=v.betaBend*p*v.rLin*v.rLin,S=v.tLin*v.tLin/6,sb=M/S/1000,comb=hoop+sb,fs=v.fck/comb;
+  state.s4={...v,model,p,N,hoop,M,sb,comb,fs,utilPct:100*comb/v.fck};
+  showSec(4,[[L("الضغط الأرضي p","Ground pressure p"),fmt(p,1),"kPa"],[L("قوة طوقية N=pR","Hoop thrust N=pR"),fmt(N,0),"kN/m"],
+  [L("إجهاد طوقي σ=pR/t","Hoop stress σ=pR/t"),fmt(hoop,3),"MPa"],[L("عزم بيضوية M=βpR² (β تجريبي)","Ovalisation moment M=βpR² (empirical β)"),fmt(M,1),"kN·m/m"],
+  [L("إجهاد انحناء M/S","Bending stress M/S"),fmt(sb,3),"MPa"],[L("أقصى إجهاد مركّب","Max combined stress"),fmt(comb,3),"MPa"],
+  [L("استغلال fck","fck utilisation"),fmt(100*comb/v.fck,1),"%"],[L("عامل أمان تعليمي fck/σmax","Educational factor fck/σmax"),fmt(fs,2),"–"]]);}
+ /* 5 Peck (needs section 1) */
+ r=readSec(5);
+ if(r.errs.length||!state.s1){state.s5=null;$("warn5").textContent="";
+  showSec(5,null,r.errs.length?r.errs:[L("القسم ١ غير صالح — أصلحه أولاً (D وz0 منه)","Section 1 is invalid — fix it first (D, z0 come from there)")]);}
+ else{const v=r.vals,A=Math.PI*state.s1.diam*state.s1.diam/4,i=v.kTrough*state.s1.z0,
+  smax=(v.vl/100)*A/(Math.sqrt(2*Math.PI)*i)*1000,sx=smax*Math.exp(-v.xOff*v.xOff/(2*i*i)),
+  slope=smax*Math.exp(-0.5)/i,trough=(v.vl/100)*A;
+  const warns=[];
+  if(i<state.s1.diam/2)warns.push(L("عرض الحوض i أصغر من نصف قطر النفق — حوض ضيق غير معقول غالباً، راجع K وz0","Trough width i is below the tunnel radius — an implausibly narrow trough; check K and z0"));
+  if(smax/1000>=0.05*state.s1.diam||smax/1000>=0.1*state.s1.cover)warns.push(L("Smax كبير مقارنة بقطر النفق/الغطاء — نتيجة خارج مجال معقولية نموذج Peck التجريبي، تعامل معها كتحذير لا كتوقع","Smax is large relative to tunnel diameter/cover — outside the plausible range of the empirical Peck model; treat as a warning, not a prediction"));
+  state.s5={...v,A,i,smax,sx,slope,trough,warns};
+  $("warn5").textContent=warns.length?L("تحذير معقولية: ","Plausibility warning: ")+warns.join(" "):"";
+  showSec(5,[[L("مساحة مقطع الحفر من D ‏(A=πD²/4؛ VL نسبة مئوية منها)","Excavated cross-section from D (A=πD²/4; VL is a percentage of it)"),fmt(A,2),"m²"],[L("عرض الحوض i=K·z0 (K تجريبي)","Trough width i=K·z0 (empirical K)"),fmt(i,2),"m"],
+  [L("أقصى هبوط Smax","Max settlement Smax"),fmt(smax,2),"mm"],[L("الهبوط عند x","Settlement at x"),fmt(sx,2),"mm"],
+  [L("أقصى ميل للحوض","Max trough slope"),fmt(slope,3),"mm/m"],[L("حجم الحوض لكل متر","Trough volume per metre"),fmt(trough,3),"m³/m"],
+  [L("امتداد تأثير تقريبي ±2.5i","Approx. influence ±2.5i"),fmt(2.5*i,1),"m"]]);}
+ /* 6 Goodman */
+ r=readSec(6);
+ const goodErrs=r.errs.slice();
+ if(!goodErrs.length&&r.vals.hGood<=r.vals.rTun)
+  goodErrs.push(L("يلزم H أكبر من r (منسوب الماء فوق التاج) وإلا اقترب ln(2H/r) من تفرده عند H=r/2 وانفجر التدفق بلا معنى فيزيائي — زد H أو قلّل r","H must exceed r (water level above the crown), otherwise ln(2H/r) approaches its singularity at H=r/2 and inflow blows up unphysically — increase H or reduce r"));
+ if(goodErrs.length){state.s6=null;showSec(6,null,goodErrs);}
+ else{const v=r.vals,q=2*Math.PI*v.kPerm*v.hGood/Math.log(2*v.hGood/v.rTun);
+  state.s6={...v,qPerM:q,qDayM:q*86400,qTot:q*v.lenTun,qTotDay:q*v.lenTun*86400};
+  showSec(6,[[L("تدفق لكل متر Q","Inflow per metre Q"),fmt(q,6),"m³/s/m"],[L("تدفق لكل متر","Inflow per metre"),fmt(q*1000,4),"L/s/m"],
+  [L("تدفق لكل متر يومياً","Inflow per metre daily"),fmt(q*86400,3),"m³/day/m"],[L("إجمالي التدفق","Total inflow"),fmt(q*v.lenTun,5),"m³/s"],
+  [L("إجمالي التدفق يومياً","Total inflow daily"),fmt(q*v.lenTun*86400,0),"m³/day"]]);}
+ /* 7 ventilation */
+ r=readSec(7);
+ if(r.errs.length){state.s7=null;showSec(7,null,r.errs);}
+ else{const v=r.vals,qw=v.workers*v.qWorker,qd=v.dieselKw*v.qDiesel,Q=qw+qd,vel=Q/v.areaTun,p=v.rAtk*Q*Q,pf=Q*p/(v.etaFan/100)/1000;
+  state.s7={...v,qw,qd,Q,vel,p,pf};
+  showSec(7,[[L("هواء العمال","Worker air"),fmt(qw,2),"m³/s"],[L("هواء تخفيف الديزل","Diesel dilution air"),fmt(qd,2),"m³/s"],
+  [L("إجمالي الهواء النقي Q","Total fresh air Q"),fmt(Q,2),"m³/s"],[L("سرعة الهواء","Air velocity"),fmt(vel,3),"m/s"],
+  [L("فقد ضغط Atkinson ‏p=R·Q²","Atkinson pressure loss p=R·Q²"),fmt(p,1),"Pa"],[L("قدرة المروحة","Fan power"),fmt(pf,2),"kW"]]);}
+ renderKpis();drawAllCharts();
+}
+function kpiData(){
+ const s=state,g=(o,k,d)=>o?fmt(o[k],d):"—";
+ return[
+ [L("σv عند المحور","σv at axis"),g(s.s1,"sv",1),"kPa"],
+ [L("σh عند المحور","σh at axis"),g(s.s1,"sh",1),"kPa"],
+ [L("ضغط الماء u","Pore pressure u"),g(s.s1,"u",1),"kPa"],
+ [L("قيمة Q","Q value"),g(s.s2,"q",3),"–"],
+ [L("مجموع RMR","RMR total"),g(s.s2,"rmr",0),"–"],
+ [L("دفع TBM ‏F","TBM thrust F"),g(s.s3,"F",0),"kN"],
+ [L("تقدّم TBM اليومي","TBM daily advance"),g(s.s3,"advD",2),"m/day"],
+ [L("ضغط البطانة p","Lining pressure p"),g(s.s4,"p",1),"kPa"],
+ [L("إجهاد طوقي","Hoop stress"),g(s.s4,"hoop",3),"MPa"],
+ [L("أقصى هبوط Smax","Max settlement Smax"),g(s.s5,"smax",2),"mm"],
+ [L("عرض الحوض i","Trough width i"),g(s.s5,"i",2),"m"],
+ [L("تدفق Goodman لكل متر","Goodman inflow per metre"),g(s.s6,"qDayM",3),"m³/day/m"],
+ [L("هواء التهوية Q","Ventilation air Q"),g(s.s7,"Q",2),"m³/s"],
+ [L("معدل التقارب الأخير (CSV)","Recent convergence rate (CSV)"),s.s8?fmt(s.s8.recentRate,3):"—","mm/day"]];
+}
+function renderKpis(){
+ $("kpiGrid").innerHTML=kpiData().map(k=>'<div class="kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="u">'+k[2]+'</div></div>').join("");
+}
+function logEvent(ar,en){
+ const d=document.createElement("div"),time=document.createElement("time");
+ time.textContent=new Date().toLocaleTimeString("en-GB");
+ d.appendChild(time);d.appendChild(document.createTextNode(" — "+L(ar,en)));
+ const log=$("eventLog");log.prepend(d);
+ while(log.children.length>30)log.removeChild(log.lastChild);
+}
+</script>
+<script>
+"use strict";
+/* ---- charts: DPR<=1.5, fixed CSS height, resize redraws without growth ---- */
+function fitCanvas(c){
+ const rect=c.getBoundingClientRect(),w=Math.max(260,Math.round(rect.width)),h=220,
+ dpr=Math.min(1.5,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ return{ctx,w,h};
+}
+function drawLine(id,series,xLabel,yLabel,points,opts){
+ opts=opts||{};
+ const c=$(id);if(!c)return;const{ctx,w,h}=fitCanvas(c);
+ ctx.direction="ltr";
+ const padR=16,padT=16,padB=38,ph=h-padT-padB;
+ let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+ const eat=p=>{xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);};
+ series.forEach(sr=>sr.pts.forEach(eat));
+ if(points)points.forEach(eat);
+ if(opts.markers)opts.markers.forEach(m=>eat([m.x,m.y]));
+ if(!Number.isFinite(xmin)){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة","No valid data"),20,padT+24);return;}
+ const rawYmin=ymin,rawXmin=xmin;
+ if(xmax===xmin){xmax=xmin+1;}if(ymax===ymin){ymax=ymin+1;}
+ const yPad=(ymax-ymin)*0.12;ymin-=yPad;ymax+=yPad;
+ const xPad=(xmax-xmin)*0.04;xmin-=xPad;xmax+=xPad;
+ if(opts.zeroY&&rawYmin>=0)ymin=0;
+ if(opts.zeroX&&rawXmin>=0)xmin=0;
+ /* hard axis floor (e.g. Goodman H must never start below tunnel radius r) */
+ if(opts.minX!==undefined&&xmin<opts.minX)xmin=opts.minX;
+ if(xmax<=xmin)xmax=xmin+1;
+ const yTicks=[],xTicks=[];
+ for(let i=0;i<=4;i++){const yv=ymin+(ymax-ymin)*i/4;yTicks.push([yv,fmt(yv,Math.abs(yv)<10?2:(Math.abs(yv)<100?1:0))]);}
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4;xTicks.push([xv,fmt(xv,Math.abs(xv)<10?1:0)]);}
+ const maxLab=Math.max(...yTicks.map(t=>t[1].length),4);
+ const padL=Math.min(120,Math.max(54,maxLab*7.2+16)),pw=w-padL-padR;
+ const X=x=>padL+(x-xmin)/(xmax-xmin)*pw;
+ const Y=opts.yDown?(y=>padT+(y-ymin)/(ymax-ymin)*ph):(y=>padT+ph-(y-ymin)/(ymax-ymin)*ph);
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";ctx.lineWidth=1;
+ yTicks.forEach(([yv,lab])=>{const yy=Y(yv);
+  ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(w-padR,yy);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(lab,padL-6,yy+4);});
+ xTicks.forEach(([xv,lab])=>{ctx.textAlign="center";ctx.fillText(lab,X(xv),h-padB+16);});
+ ctx.textAlign="center";ctx.fillText(xLabel,padL+pw/2,h-4);
+ ctx.save();ctx.translate(13,padT+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ series.forEach(sr=>{ctx.strokeStyle=sr.color;ctx.lineWidth=2.4;ctx.beginPath();
+  sr.pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(X(pt[0]),Y(pt[1]));else ctx.lineTo(X(pt[0]),Y(pt[1]));});ctx.stroke();
+  if(sr.mark){const pt=sr.pts[sr.pts.length-1];ctx.fillStyle=sr.color;ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),4.5,0,7);ctx.fill();}});
+ if(points){ctx.fillStyle="#34d399";points.forEach(pt=>{ctx.beginPath();ctx.arc(X(pt[0]),Y(pt[1]),3.6,0,7);ctx.fill();});}
+ if(opts.markers)opts.markers.forEach(m=>{
+  ctx.fillStyle=m.color||"#fbbf24";ctx.strokeStyle="#07122b";ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.arc(X(m.x),Y(m.y),5.5,0,7);ctx.fill();ctx.stroke();
+  if(m.label){ctx.fillStyle="#e8f3ff";ctx.font="11px system-ui";
+   ctx.textAlign=X(m.x)>padL+pw*0.72?"right":"left";
+   ctx.fillText(m.label,X(m.x)+(ctx.textAlign==="right"?-9:9),Y(m.y)-8);}});
+}
+function drawBars(id,items,yLabel,logScale){
+ const c=$(id);if(!c)return;const{ctx,w,h}=fitCanvas(c);
+ ctx.direction="ltr";
+ const padR=16,padT=18,padB=42,ph=h-padT-padB;
+ if(!items.length||items.some(it=>!Number.isFinite(it.v))){ctx.fillStyle="#a5c8ea";ctx.font="14px system-ui";ctx.textAlign="left";ctx.fillText(L("لا بيانات صالحة","No valid data"),20,padT+24);return;}
+ const pos=items.filter(it=>it.v>0);
+ const tr=v=>logScale?Math.log10(Math.max(v,1e-12)):v;
+ let lo,hi;
+ if(logScale){
+  lo=Math.min(0,...pos.map(it=>tr(it.v)));hi=Math.max(0,...pos.map(it=>tr(it.v)));
+ }else{lo=Math.min(0,...items.map(it=>it.v));hi=Math.max(0,...items.map(it=>it.v));}
+ if(hi===lo)hi=lo+1;
+ const pad=(hi-lo)*0.15;hi+=pad;if(logScale||lo<0)lo-=pad;else lo=0;
+ const Y=v=>padT+ph-(tr(v)-lo)/(hi-lo)*ph,Y0=logScale?Y(1):Y(0),Ybot=padT+ph;
+ const ticks=[];
+ for(let i=0;i<=4;i++){const tv=lo+(hi-lo)*i/4;ticks.push([tv,logScale?fmt(Math.pow(10,tv),3):fmt(tv,2)]);}
+ const maxLab=Math.max(...ticks.map(t=>t[1].length),4);
+ const padL=Math.min(120,Math.max(54,maxLab*7.2+16)),pw=w-padL-padR;
+ ctx.strokeStyle="rgba(125,211,252,.25)";ctx.fillStyle="#a5c8ea";ctx.font="11px system-ui";
+ ticks.forEach(([tv,lab])=>{const yy=padT+ph-(tv-lo)/(hi-lo)*ph;
+  ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(w-padR,yy);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(lab,padL-6,yy+4);});
+ const bw=pw/items.length;
+ items.forEach((it,i)=>{const x=padL+i*bw+bw*0.18;
+  ctx.fillStyle=it.color;
+  if(logScale&&it.v<=0){
+   /* zero/negative on a log scale: no bar at all, just a baseline tick — never a giant misleading column */
+   ctx.fillRect(x,Ybot-3,bw*0.64,3);
+   ctx.fillStyle="#e8f3ff";ctx.textAlign="center";ctx.fillText(fmt(it.v,3),x+bw*0.32,Ybot-8);
+  }else{
+   const y=Y(it.v);
+   ctx.fillRect(x,Math.min(y,Y0),bw*0.64,Math.max(2,Math.abs(Y0-y)));
+   ctx.fillStyle="#e8f3ff";ctx.textAlign="center";ctx.fillText(fmt(it.v,3),x+bw*0.32,Math.min(y,Y0)-6);
+  }
+  ctx.fillStyle="#a5c8ea";ctx.textAlign="center";ctx.fillText(it.label,x+bw*0.32,h-padB+16);});
+ ctx.save();ctx.translate(13,padT+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText(yLabel,0,0);ctx.restore();
+}
+function drawAllCharts(){
+ const s=state;
+ /* stress vs depth */
+ const stressSeries=()=>{
+  if(!s.s1)return[];
+  const zMax=s.s1.z0+s.s1.diam/2,sv=[],sh=[],u=[];
+  for(let i=0;i<=40;i++){const z=zMax*i/40;sv.push([s.s1.gamma*z,z]);sh.push([s.s1.k0*s.s1.gamma*z,z]);
+   u.push([s.s1.gammaW*Math.max(0,s.s1.headAxis-(s.s1.z0-z)),z]);}
+  return[{pts:sv,color:"#34d399"},{pts:sh,color:"#7dd3fc"},{pts:u,color:"#a78bfa"}];
+ };
+ /* zeroY pins the depth axis at 0 — padding must never invent a negative-depth tick */
+ const stressOpts={zeroX:true,zeroY:true,yDown:true};
+ drawLine("chartStress",stressSeries(),L("الإجهاد (kPa)","Stress (kPa)"),L("العمق للأسفل (m)","Depth downward (m)"),null,stressOpts);
+ drawLine("chartStressDash",stressSeries(),L("الإجهاد (kPa)","Stress (kPa)"),L("العمق للأسفل (m)","Depth downward (m)"),null,stressOpts);
+ /* Peck */
+ const peckSeries=()=>{
+  if(!s.s5)return[];
+  const pts=[];for(let i=0;i<=80;i++){const x=-3*s.s5.i+6*s.s5.i*i/80;
+   pts.push([x,s.s5.smax*Math.exp(-x*x/(2*s.s5.i*s.s5.i))]);}
+  return[{pts,color:"#34d399"}];
+ };
+ const peckOpts={zeroY:true,markers:s.s5?[{x:s.s5.xOff,y:s.s5.sx,color:"#fbbf24",label:"x="+fmt(s.s5.xOff,1)+" m"}]:[]};
+ drawLine("chartPeck",peckSeries(),L("الإزاحة عن المحور (m)","Offset from axis (m)"),L("الهبوط (mm)","Settlement (mm)"),null,peckOpts);
+ drawLine("chartPeckDash",peckSeries(),L("الإزاحة عن المحور (m)","Offset from axis (m)"),L("الهبوط (mm)","Settlement (mm)"),null,peckOpts);
+ /* Q ratios */
+ drawBars("chartQ",s.s2?[{label:"RQD_nom/Jn",v:s.s2.a,color:"#34d399"},{label:"Jr/Ja",v:s.s2.b,color:"#7dd3fc"},{label:"Jw/SRF",v:s.s2.c,color:"#a78bfa"}]:[],L("النسبة (لوغاريتمي)","Ratio (log)"),true);
+ /* TBM advance vs rpm */
+ const rpmMax=s.s3?Math.max(10,s.s3.rpm*1.25):10;
+ drawLine("chartTbm",s.s3?[{pts:Array.from({length:41},(_,i)=>{const n=rpmMax*i/40;
+   return[n,s.s3.pen*n*60/1000*(s.s3.util/100)*s.s3.hoursDay];}),color:"#34d399"}]:[],
+  "rpm",L("التقدّم (m/day)","Advance (m/day)"),null,
+  {zeroX:true,zeroY:true,markers:s.s3?[{x:s.s3.rpm,y:s.s3.advD,color:"#fbbf24",label:fmt(s.s3.rpm,1)+" rpm"}]:[]});
+ /* lining stresses */
+ drawBars("chartLin",s.s4?[{label:L("طوقي","Hoop"),v:s.s4.hoop,color:"#34d399"},{label:L("انحناء","Bending"),v:s.s4.sb,color:"#7dd3fc"},{label:L("مركّب","Combined"),v:s.s4.comb,color:"#a78bfa"}]:[],"MPa",false);
+ /* Goodman Q vs H */
+ const hStart=s.s6?s.s6.rTun*1.05:0,hEnd=s.s6?Math.max(30,s.s6.hGood*1.6,hStart*1.5):30;
+ drawLine("chartGood",s.s6?[{pts:Array.from({length:61},(_,i)=>{const H=hStart+(hEnd-hStart)*i/60;
+   return[H,2*Math.PI*s.s6.kPerm*H/Math.log(2*H/s.s6.rTun)*86400];}),color:"#7dd3fc"}]:[],
+  "H (m)",L("التدفق (m³/day/m)","Inflow (m³/day/m)"),null,
+  {zeroY:true,minX:s.s6?s.s6.rTun:undefined,markers:s.s6?[{x:s.s6.hGood,y:s.s6.qDayM,color:"#fbbf24",label:"H="+fmt(s.s6.hGood,1)+" m"}]:[]});
+ /* Atkinson */
+ drawLine("chartVent",s.s7?[{pts:Array.from({length:41},(_,i)=>{const q=s.s7.Q*1.4*i/40;return[q,s.s7.rAtk*q*q];}),color:"#a78bfa"},
+  {pts:[[0,0],[s.s7.Q,s.s7.p]],color:"#34d399",mark:true}]:[],
+  "Q (m³/s)","p (Pa)",null,{zeroX:true,zeroY:true});
+ /* convergence */
+ const convSeries=s.s8?[{pts:[[s.s8.tMin,s.s8.intercept+s.s8.slope*s.s8.tMin],[s.s8.tMax,s.s8.intercept+s.s8.slope*s.s8.tMax]],color:"#a78bfa"}]:[];
+ const convPts=s.s8?s.s8.rows:null;
+ drawLine("chartConv",convSeries,L("الزمن (أيام)","Time (days)"),L("التقارب (mm)","Convergence (mm)"),convPts);
+ drawLine("chartConvDash",convSeries,L("الزمن (أيام)","Time (days)"),L("التقارب (mm)","Convergence (mm)"),convPts);
+}
+/* ---- strict convergence CSV ---- */
+const SAMPLE_CSV="time_days,convergence_mm\n0,0\n1,4.57\n2,8.67\n3,12.36\n5,18.65\n7,23.75\n10,29.67\n14,35.23\n21,41.08\n30,45\n";
+let csvOrigin="synthetic-sample";
+function csvOriginText(){
+ return csvOrigin==="synthetic-sample"
+  ?L("مصدر البيانات الحالية: عيّنة اصطناعية موسومة (مولّدة للتعليم، ليست قياساً حقيقياً).","Current data origin: labelled synthetic sample (generated for teaching, not a real measurement).")
+  :L("مصدر البيانات الحالية: بيانات أدخلتها أنت.","Current data origin: data entered by you.");
+}
+function csvOriginLabel(origin){
+ return origin==="synthetic-sample"
+  ?L("عيّنة اصطناعية موسومة","labelled synthetic sample")
+  :L("بيانات أدخلتها أنت","data entered by you");
+}
+function analyseCsv(){
+ const rawText=$("csvText").value.replace(/^\uFEFF/,"");
+ const errs=[];
+ $("csvOrigin").textContent=csvOriginText();
+ const fail=()=>{state.s8=null;showSec(8,null,errs);renderKpis();drawAllCharts();return false;};
+ /* early size return before any row processing */
+ if(new Blob([rawText]).size>200*1024){
+  errs.push(L("المدخل أكبر من ٢٠٠KB — رُفض قبل المعالجة","Input exceeds 200 KB — rejected before processing"));
+  return fail();
+ }
+ const lines=rawText.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+ while(lines.length&&lines[lines.length-1]==="")lines.pop();
+ /* early row-count return before parsing rows */
+ if(lines.length-1>5000){
+  errs.push(L("أكثر من ٥٠٠٠ صف بيانات — رُفض قبل المعالجة","More than 5000 data rows — rejected before processing"));
+  return fail();
+ }
+ if(!lines.length||lines[0]!=="time_days,convergence_mm")
+  errs.push(L("السطر ١: الرأس يجب أن يكون بالضبط time_days,convergence_mm","Line 1: header must be exactly time_days,convergence_mm"));
+ const numRe=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/,rows=[];
+ for(let i=1;i<lines.length&&errs.length<12;i++){
+  const parts=lines[i].split(",");
+  if(parts.length!==2||!numRe.test(parts[0])||!numRe.test(parts[1])){
+   errs.push(L("السطر "+(i+1)+": صف مشوّه — يلزم رقمان بصيغة عشرية صارمة","Line "+(i+1)+": malformed row — two strict decimal numbers required"));continue;}
+  const t=Number(parts[0]),c=Number(parts[1]);
+  if(!Number.isFinite(t)||!Number.isFinite(c)||t<0||t>100000||c<-1000||c>100000){
+   errs.push(L("السطر "+(i+1)+": قيمة خارج النطاق المسموح","Line "+(i+1)+": value out of allowed range"));continue;}
+  if(rows.length&&t<=rows[rows.length-1][0]){
+   errs.push(L("السطر "+(i+1)+": الزمن يجب أن يتزايد صارماً","Line "+(i+1)+": time must strictly increase"));continue;}
+  rows.push([t,c]);
+ }
+ if(!errs.length&&rows.length<3)errs.push(L("يلزم ٣ صفوف بيانات على الأقل للانحدار","At least 3 data rows are required for regression"));
+ const span=rows.length>=2?rows[rows.length-1][0]-rows[0][0]:0;
+ if(!errs.length&&span<0.001)
+  errs.push(L("المدى الزمني الكلي أقل من ٠٫٠٠١ يوم (٨٦ ثانية) — انحدار على مدى متناهي الصغر غير ذي معنى ومرفوض","Total time span is under 0.001 day (86 s) — regression over a vanishing span is meaningless and is rejected"));
+ if(errs.length)return fail();
+ /* normalised regression: u=(t-mx)/span keeps sums well-scaled even for tiny/large spans */
+ const n=rows.length,mx=rows.reduce((a,r)=>a+r[0],0)/n,my=rows.reduce((a,r)=>a+r[1],0)/n;
+ let suu=0,suy=0,sst=0;
+ rows.forEach(r=>{const u=(r[0]-mx)/span;suu+=u*u;suy+=u*(r[1]-my);sst+=(r[1]-my)**2;});
+ const slope=(suy/suu)/span,intercept=my-slope*mx;
+ let ssr=0,maxRes=0;rows.forEach(r=>{const e=r[1]-(intercept+slope*r[0]);ssr+=e*e;maxRes=Math.max(maxRes,Math.abs(e));});
+ const r2=sst===0?null:1-ssr/sst;
+ const tail=rows.slice(-Math.min(5,n)),tn=tail.length,
+  tSpan=tail[tn-1][0]-tail[0][0],
+  tmx=tail.reduce((a,r)=>a+r[0],0)/tn,tmy=tail.reduce((a,r)=>a+r[1],0)/tn;
+ let tsuu=0,tsuy=0;
+ tail.forEach(r=>{const u=tSpan>0?(r[0]-tmx)/tSpan:0;tsuu+=u*u;tsuy+=u*(r[1]-tmy);});
+ const recentRate=(tSpan>0&&tsuu>0)?(tsuy/tsuu)/tSpan:NaN;
+ const lastRate=(rows[n-1][1]-rows[n-2][1])/(rows[n-1][0]-rows[n-2][0]);
+ const rmse=Math.sqrt(ssr/n);
+ if(![slope,intercept,rmse,maxRes,recentRate,lastRate].every(Number.isFinite)||(r2!==null&&!Number.isFinite(r2))){
+  errs.push(L("نتجت قيم غير منتهية من الانحدار — رُفض التحليل بدل عرض أرقام مضللة","Regression produced non-finite values — analysis rejected instead of showing misleading numbers"));
+  return fail();
+ }
+ state.s8={rows,n,slope,intercept,r2,rmse,maxRes,recentRate,lastRate,
+  tMin:rows[0][0],tMax:rows[n-1][0],lastVal:rows[n-1][1],origin:csvOrigin};
+ showSec(8,[[L("عدد النقاط","Points"),fmt(n,0),""],[L("ميل الانحدار","Regression slope"),fmt(slope,4),"mm/day"],
+ [L("الثابت","Intercept"),fmt(intercept,3),"mm"],[L("معامل التحديد R²","R²"),r2===null?"—":fmt(r2,4),"–"],
+ [L("جذر متوسط مربع البواقي","Residual RMSE"),fmt(rmse,3),"mm"],[L("أكبر باقٍ مطلق","Max |residual|"),fmt(maxRes,3),"mm"],
+ [L("معدل التقارب الأخير (آخر ≤٥ نقاط)","Recent convergence rate (last ≤5 points)"),fmt(recentRate,4),"mm/day"],
+ [L("معدل آخر فترة","Last-interval rate"),fmt(lastRate,4),"mm/day"],
+ [L("آخر تقارب","Latest convergence"),fmt(rows[n-1][1],2),"mm"]]);
+ renderKpis();drawAllCharts();return true;
+}
+/* ---- export with formula-injection guard ---- */
+function csvCell(v){
+ if(v===null)return"null";
+ if(typeof v==="number")return Number.isFinite(v)?String(v):"";
+ let str=String(v===undefined?"":v);
+ const numeric=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(str.trim());
+ /* a lone "-" is the dimensionless-unit marker, not a formula — never prefix it */
+ if(str!=="-"&&!numeric&&/^[=+\-@\t\r]/.test(str))str="'"+str;
+ if(/[",\n]/.test(str))str='"'+str.replace(/"/g,'""')+'"';
+ return str;
+}
+function exportRows(){
+ const s=state,rows=[["section","quantity","value","unit","origin"]];
+ const add=(sec,q,v,u,origin)=>rows.push([sec,q,Number.isFinite(v)?v:"",u,origin||"computed-live"]);
+ const addText=(sec,q,v,u,origin)=>rows.push([sec,q,String(v),u||"-",origin||"computed-live"]);
+ const bad=(sec)=>rows.push([sec,"status","ERROR - invalid inputs, no results for this section","-","invalid"]);
+ addText("0-context","lab","LAB 65 - Tunnel & Underground Engineering Lab","-","context");
+ addText("0-context","credit","المطور مرتضى / Developer Mortada","-","context");
+ addText("0-context","educational_only","true - educational only, not tunnel design, safety assessment or code compliance","-","context");
+ addText("0-context","convergence_origin",s.s8?(csvOriginLabel(s.s8.origin)+" ("+s.s8.origin+")"):"no valid convergence analysis","-","context");
+ if(s.s1){add("1-in-situ","z0_axis_depth",s.s1.z0,"m");add("1-in-situ","sigma_v_crown",s.s1.svC,"kPa");
+  add("1-in-situ","sigma_v_axis",s.s1.sv,"kPa");add("1-in-situ","sigma_h_axis_K0_on_total",s.s1.sh,"kPa");
+  add("1-in-situ","pore_pressure_u",s.s1.u,"kPa");add("1-in-situ","sigma_v_effective",s.s1.svEff,"kPa");
+  add("1-in-situ","sigma_h_effective",s.s1.shEff,"kPa");add("1-in-situ","cover_ratio_C_over_D",s.s1.coverRatio,"-");}
+ else bad("1-in-situ");
+ if(s.s2){add("2-rock","RQD_nominal_used",s.s2.rqdNom,"%");add("2-rock","ratio_RQDnom_Jn",s.s2.a,"-");
+  add("2-rock","ratio_Jr_Ja",s.s2.b,"-");add("2-rock","ratio_Jw_SRF",s.s2.c,"-");
+  add("2-rock","Q",s.s2.q,"-");addText("2-rock","Q_description",qClass(s.s2.q));
+  add("2-rock","RMR",s.s2.rmr,"-");addText("2-rock","RMR_class",rmrClass(s.s2.rmr));}
+ else bad("2-rock");
+ if(s.s3){add("3-tbm","face_area_A",s.s3.A,"m2");add("3-tbm","thrust_F",s.s3.F,"kN");
+  add("3-tbm","torque_T",s.s3.T,"kN*m");add("3-tbm","power_P",s.s3.P,"kW");
+  add("3-tbm","advance_while_cutting",s.s3.advI,"m/h");add("3-tbm","advance_day",s.s3.advD,"m/day");
+  add("3-tbm","muck_insitu_per_day",s.s3.insitu,"m3/day");add("3-tbm","muck_loose_per_day",s.s3.loose,"m3/day");
+  add("3-tbm","specific_energy",s.s3.se,"kWh/m3");add("3-tbm","specific_energy_MJ",s.s3.se*3.6,"MJ/m3");}
+ else bad("3-tbm");
+ if(s.s4){addText("4-lining","ground_pressure_model",s.s4.model);
+  add("4-lining","pressure_p",s.s4.p,"kPa");add("4-lining","hoop_thrust_N",s.s4.N,"kN/m");
+  add("4-lining","hoop_stress",s.s4.hoop,"MPa");add("4-lining","ovalisation_moment_M",s.s4.M,"kN*m/m");
+  add("4-lining","bending_stress",s.s4.sb,"MPa");add("4-lining","combined_stress",s.s4.comb,"MPa");
+  add("4-lining","fck_utilisation",s.s4.utilPct,"%");add("4-lining","educational_factor",s.s4.fs,"-");}
+ else bad("4-lining");
+ if(s.s5){add("5-peck","excavated_area_A_from_D",s.s5.A,"m2");add("5-peck","i_trough_width",s.s5.i,"m");
+  add("5-peck","Smax",s.s5.smax,"mm");add("5-peck","S_at_x",s.s5.sx,"mm");add("5-peck","x_offset",s.s5.xOff,"m");
+  add("5-peck","max_slope",s.s5.slope,"mm/m");add("5-peck","trough_volume_per_metre",s.s5.trough,"m3/m");
+  add("5-peck","influence_plusminus_2p5i",2.5*s.s5.i,"m");
+  if(s.s5.warns&&s.s5.warns.length)addText("5-peck","plausibility_warning",s.s5.warns.join(" "));}
+ else bad("5-peck");
+ if(s.s6){add("6-goodman","inflow_per_metre",s.s6.qPerM,"m3/s/m");
+  add("6-goodman","inflow_per_metre_Ls",s.s6.qPerM*1000,"L/s/m");
+  add("6-goodman","inflow_per_metre_day",s.s6.qDayM,"m3/day/m");
+  add("6-goodman","total_inflow",s.s6.qTot,"m3/s");add("6-goodman","total_inflow_day",s.s6.qTotDay,"m3/day");}
+ else bad("6-goodman");
+ if(s.s7){add("7-ventilation","worker_air",s.s7.qw,"m3/s");add("7-ventilation","diesel_dilution_air",s.s7.qd,"m3/s");
+  add("7-ventilation","fresh_air_Q",s.s7.Q,"m3/s");add("7-ventilation","velocity",s.s7.vel,"m/s");
+  add("7-ventilation","pressure_loss",s.s7.p,"Pa");add("7-ventilation","fan_power",s.s7.pf,"kW");}
+ else bad("7-ventilation");
+ if(s.s8){const o=s.s8.origin;
+  add("8-convergence-csv","n_points",s.s8.n,"-",o);
+  add("8-convergence-csv","slope_mm_per_day",s.s8.slope,"mm/day",o);
+  add("8-convergence-csv","intercept_mm",s.s8.intercept,"mm",o);
+  /* constant convergence: R² is undefined — export an explicit null, never a blank */
+  if(s.s8.r2===null)rows.push(["8-convergence-csv","R2",null,"-",o]);
+  else add("8-convergence-csv","R2",s.s8.r2,"-",o);
+  add("8-convergence-csv","residual_RMSE_mm",s.s8.rmse,"mm",o);
+  add("8-convergence-csv","max_abs_residual_mm",s.s8.maxRes,"mm",o);
+  add("8-convergence-csv","recent_rate_mm_per_day",s.s8.recentRate,"mm/day",o);
+  add("8-convergence-csv","last_interval_rate_mm_per_day",s.s8.lastRate,"mm/day",o);
+  add("8-convergence-csv","latest_convergence_mm",s.s8.lastVal,"mm",o);}
+ else bad("8-convergence-csv");
+ return rows;
+}
+function invalidSectionCount(){
+ return [state.s1,state.s2,state.s3,state.s4,state.s5,state.s6,state.s7,state.s8].filter(x=>!x).length;
+}
+function download(name,content,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+$("expCsv").addEventListener("click",()=>{
+ download("lab65-tunnel-results.csv",exportRows().map(r=>r.map(csvCell).join(",")).join("\n")+"\n","text/csv");
+ const badN=invalidSectionCount();
+ logEvent("صُدّرت النتائج CSV (مع سياق المختبر ووسم مصدر بيانات التقارب)"+(badN?(" — تحذير: "+badN+" قسم غير صالح ظهر بحالة خطأ صريحة في الملف"):"")+".",
+  "Results exported as CSV (with lab context and convergence-data origin label)"+(badN?(" — warning: "+badN+" invalid section(s) marked with an explicit error status in the file"):"")+".");
+});
+$("expJson").addEventListener("click",()=>{
+ const inputs={};Object.keys(SPECS).forEach(id=>{inputs[id]=$(id).value;});
+ inputs.linModel=$("linModel").value;
+ download("lab65-tunnel-results.json",JSON.stringify({
+  lab:"LAB 65 — Tunnel & Underground Engineering Lab",credit:"المطور مرتضى / Developer Mortada",
+  educationalOnly:true,exportedAt:new Date().toISOString(),inputs,
+  results:Object.fromEntries(exportRows().slice(1).map(r=>[r[0]+":"+r[1],{value:r[2],unit:r[3],origin:r[4]}])),
+  convergenceOrigin:state.s8?state.s8.origin:null},null,2),"application/json");
+ const badN=invalidSectionCount();
+ logEvent("صُدّرت النتائج JSON"+(badN?(" — تحذير: "+badN+" قسم غير صالح بحالة خطأ صريحة"):"")+".",
+  "Results exported as JSON"+(badN?(" — warning: "+badN+" invalid section(s) with explicit error status"):"")+".");
+});
+</script>
+<script>
+"use strict";
+/* ---- MORTADA ANIMATION SYSTEM v2: hero scene, one rAF, DPR<=1.5, pause when hidden ---- */
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroRaf=null,heroStart=performance.now(),heroVisible=true;
+function drawHero(now){
+ const c=$("heroCanvas");if(!c)return;
+ const rect=c.getBoundingClientRect(),w=Math.max(300,Math.round(rect.width)),h=Math.round(rect.height)||300,
+ dpr=Math.min(1.5,window.devicePixelRatio||1);
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+ const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ const t=reducedMotion.matches?0:(now-heroStart)/1000;
+ const g=ctx.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,"#0b2a4a");g.addColorStop(0.35,"#123a5e");g.addColorStop(1,"#07122b");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ /* ground strata */
+ const strata=["rgba(52,211,153,.20)","rgba(125,211,252,.16)","rgba(167,139,250,.16)","rgba(251,191,36,.12)"];
+ strata.forEach((col,i)=>{ctx.fillStyle=col;const y=h*0.10+i*h*0.09;
+  ctx.beginPath();ctx.moveTo(0,y);
+  for(let x=0;x<=w;x+=24)ctx.lineTo(x,y+Math.sin(x/90+i*1.7+t*0.4)*4);
+  ctx.lineTo(w,y+h*0.09);ctx.lineTo(0,y+h*0.09);ctx.closePath();ctx.fill();});
+ /* settlement trough curve at surface */
+ ctx.strokeStyle="#fbbf24";ctx.lineWidth=2.4;ctx.beginPath();
+ for(let i=0;i<=80;i++){const x=w*i/80,dx=(x-w/2)/(w*0.16);
+  const y=h*0.10+Math.exp(-dx*dx/2)*h*0.07;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+ ctx.stroke();
+ /* tunnel rings in perspective, travelling toward viewer */
+ const cx=w/2,cy=h*0.62,maxR=Math.min(w,h)*0.34;
+ for(let i=9;i>=0;i--){
+  const f=((i/10)+(reducedMotion.matches?0:(t*0.12)%0.1));
+  const r=maxR*(0.18+0.82*f),alpha=0.25+0.75*f;
+  ctx.strokeStyle="rgba(52,211,153,"+(alpha*0.85)+")";ctx.lineWidth=1+3*f;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  /* segment joints */
+  ctx.strokeStyle="rgba(125,211,252,"+(alpha*0.7)+")";ctx.lineWidth=1.4;
+  for(let j=0;j<6;j++){const a=j*Math.PI/3+t*0.05;
+   ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*0.92,cy+Math.sin(a)*r*0.92);
+   ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke();}
+ }
+ /* rotating TBM cutterhead at tunnel centre */
+ const cr=maxR*0.42;
+ const cg=ctx.createRadialGradient(cx-cr*0.3,cy-cr*0.3,4,cx,cy,cr);
+ cg.addColorStop(0,"#7dd3fc");cg.addColorStop(0.6,"#2563eb");cg.addColorStop(1,"#1e1b4b");
+ ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill();
+ ctx.strokeStyle="rgba(232,243,255,.9)";ctx.lineWidth=2.4;
+ for(let j=0;j<6;j++){const a=j*Math.PI/3+t*0.9;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*cr,cy+Math.sin(a)*cr);ctx.stroke();
+  ctx.fillStyle="#34d399";ctx.beginPath();ctx.arc(cx+Math.cos(a)*cr*0.78,cy+Math.sin(a)*cr*0.78,3.4,0,7);ctx.fill();}
+ ctx.fillStyle="#e8f3ff";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+ /* ventilation flow particles */
+ ctx.fillStyle="rgba(167,139,250,.85)";
+ for(let i=0;i<26;i++){
+  const seed=i*137.5,prog=((seed%100)/100+(reducedMotion.matches?0:t*0.05*(1+(i%3)*0.4)))%1;
+  const x=w*prog,y=cy-maxR*1.15+Math.sin(seed+t*2)*8;
+  ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fill();}
+ /* groundwater drips */
+ ctx.strokeStyle="rgba(125,211,252,.75)";ctx.lineWidth=1.6;
+ for(let i=0;i<7;i++){const x=cx-maxR+(i/6)*maxR*2;
+  const fall=reducedMotion.matches?0.5:((t*0.35+i*0.17)%1);
+  const y=cy-maxR*0.95+fall*maxR*0.5;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+9);ctx.stroke();}
+}
+function heroLoop(now){
+ drawHero(now);
+ if(!reducedMotion.matches&&!document.hidden&&heroVisible)heroRaf=requestAnimationFrame(heroLoop);
+ else heroRaf=null;
+}
+function startHero(){
+ if(heroRaf!==null||!heroVisible)return;
+ if(reducedMotion.matches){drawHero(performance.now());return;}
+ heroRaf=requestAnimationFrame(heroLoop);
+}
+if("IntersectionObserver" in window){
+ new IntersectionObserver(entries=>{
+  heroVisible=entries[0].isIntersecting;
+  if(heroVisible)startHero();
+ },{threshold:0.02}).observe($("heroCanvas"));
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)startHero();});
+if(reducedMotion.addEventListener)reducedMotion.addEventListener("change",startHero);
+/* scroll progress + pointer glow (no extra rAF: direct style writes) */
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $("mzScroll").style.width=(max>0?100*scrollY/max:0)+"%";
+},{passive:true});
+window.addEventListener("pointermove",e=>{
+ const gl=$("mzGlow");gl.style.left=e.clientX+"px";gl.style.top=e.clientY+"px";
+ /* Sabouna eyes follow pointer/touch (never under reduced motion) */
+ if(reducedMotion.matches)return;
+ document.querySelectorAll(".sab-fab .pupil").forEach(p=>{
+  const fab=$("sabFab").getBoundingClientRect(),
+  dx=e.clientX-(fab.left+fab.width/2),dy=e.clientY-(fab.top+fab.height/2),
+  m=Math.hypot(dx,dy)||1;
+  p.style.transform="translate("+(dx/m*3)+"px,"+(dy/m*3.4)+"px)";});
+},{passive:true});
+/* ---- language ---- */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.dataset.i18n;el.textContent=lang==="ar"?(AR[k]||el.textContent):(EN[k]||el.textContent);});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").setAttribute("aria-label",L("رسالتك إلى صابونة AI","Your message to Sabouna AI"));
+ $("mainNav").setAttribute("aria-label",L("تنقّل LAB 65","LAB 65 navigation"));
+ $("sabFab").setAttribute("aria-label",L("افتح مساعدة صابونة AI","Open the Sabouna AI assistant"));
+ $("sabClose").setAttribute("aria-label",L("أغلق صابونة AI","Close Sabouna AI"));
+ $("sabPanel").setAttribute("aria-label",L("صابونة AI","Sabouna AI"));
+ $("csvText").setAttribute("aria-label",L("بيانات CSV للتقارب: رأس time_days,convergence_mm ثم صفوف زمن بالأيام وتقارب بالمليمتر","Convergence CSV data: header time_days,convergence_mm then rows of time in days and convergence in millimetres"));
+ const canvasLabels={
+  heroCanvas:["مشهد نفق متحرك: حلقات بطانة قطاعية ورأس قطع TBM دوّار تحت طبقات أرض وحوض هبوط سطحي","Animated tunnel scene: segmental lining rings and a rotating TBM cutterhead under ground strata and a surface settlement trough"],
+  chartPeckDash:["رسم حوض الهبوط السطحي","Surface settlement trough chart"],
+  chartStressDash:["رسم الإجهاد مع العمق","Stress versus depth chart"],
+  chartConvDash:["رسم التقارب مع الزمن","Convergence versus time chart"],
+  chartStress:["رسم الإجهاد مع العمق","Stress versus depth chart"],
+  chartQ:["رسم نسب نظام Q","Q-system ratios chart"],
+  chartTbm:["رسم التقدّم مقابل السرعة","Advance versus cutterhead speed chart"],
+  chartLin:["رسم إجهادات البطانة","Lining stresses chart"],
+  chartPeck:["رسم منحنى الهبوط","Settlement curve chart"],
+  chartGood:["رسم التدفق مقابل ارتفاع الماء","Inflow versus water head chart"],
+  chartVent:["رسم فقد الضغط مقابل التدفق","Pressure loss versus flow chart"],
+  chartConv:["رسم التقارب وخط الانحدار","Convergence and regression line chart"]};
+ Object.keys(canvasLabels).forEach(id=>{const el=$(id);if(el)el.setAttribute("aria-label",L(canvasLabels[id][0],canvasLabels[id][1]));});
+ renderChips();computeAll();
+ if(state.s8||$("csvText").value)analyseCsv();
+}
+$("langBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";applyLang();
+ logEvent("بُدّلت اللغة إلى العربية.","Language switched to English.");
+});
+/* ---- inputs ---- */
+Object.keys(SPECS).forEach(id=>{$(id).addEventListener("input",computeAll);});
+$("linModel").addEventListener("change",computeAll);
+let resizeTimer=null;
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{drawAllCharts();drawHero(performance.now());},120);
+});
+$("csvAnalyse").addEventListener("click",()=>{
+ if(analyseCsv())logEvent("حُلّل CSV التقارب ("+state.s8.n+" نقطة، المصدر: "+csvOriginLabel(state.s8.origin)+").",
+  "Convergence CSV analysed ("+state.s8.n+" points, origin: "+csvOriginLabel(state.s8.origin)+").");
+});
+$("csvSample").addEventListener("click",()=>{
+ csvOrigin="synthetic-sample";$("csvText").value=SAMPLE_CSV;analyseCsv();
+ logEvent("حُمّلت العيّنة الاصطناعية الموسومة.","Labelled synthetic sample loaded.");
+});
+$("csvText").addEventListener("input",()=>{
+ csvOrigin="user-entered";$("csvOrigin").textContent=csvOriginText();
+ analyseCsv();
+});
+$("csvFileBtn").addEventListener("click",()=>$("csvFile").click());
+$("csvFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>200*1024){showSec(8,null,[L("الملف أكبر من ٢٠٠KB","File exceeds 200 KB")]);state.s8=null;renderKpis();drawAllCharts();return;}
+ f.text().then(txt=>{csvOrigin="user-entered";$("csvText").value=txt.replace(/^\uFEFF/,"");analyseCsv();})
+ .catch(()=>{state.s8=null;showSec(8,null,[L("تعذّرت قراءة الملف — جرّب ملف CSV نصياً آخر أو الصق البيانات","Could not read that file — try another text CSV file or paste the data")]);renderKpis();drawAllCharts();})
+ .finally(()=>{e.target.value="";});
+});
+/* ---- Sabouna AI: local lab answers from live data; general questions via Sabouna service.
+   No local chat history is kept or sent. No API-key field ever. ---- */
+let sabInFlight=false;
+function sabAdd(text,who){
+ const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;
+}
+function renderChips(){
+ const chips=[L("ما مؤشرات لوحة التحكم في هذا المختبر؟","What are the dashboard KPIs in this lab?"),
+  L("اشرح قسم Q وRMR في هذا المختبر وقيمتي الحالية","Explain the Q and RMR section in this lab and my current values"),
+  L("ما هبوط Peck في هذا المختبر بقيمتي الحالية؟","What is the Peck settlement in this lab with my current values?"),
+  L("كيف أستخدم قسم CSV التقارب في هذا المختبر؟","How do I use the convergence CSV section in this lab?")];
+ const box=$("sabChips");box.innerHTML="";
+ chips.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+  b.addEventListener("click",()=>sabAsk(c));box.appendChild(b);});
+}
+function sabLocal(q){
+ const s=state,has=(...ws)=>ws.some(w=>q.includes(w));
+ if(has("لوحة التحكم","dashboard","kpi","مؤشرات"))
+  return L("لوحة التحكم في هذا المختبر فيها ١٤ مؤشراً حياً. الآن: σv عند المحور "+(s.s1?fmt(s.s1.sv,1)+" kPa":"—")+"، Q ‏"+(s.s2?fmt(s.s2.q,3):"—")+"، RMR ‏"+(s.s2?fmt(s.s2.rmr,0):"—")+"، تقدّم TBM ‏"+(s.s3?fmt(s.s3.advD,2)+" m/day":"—")+"، Smax ‏"+(s.s5?fmt(s.s5.smax,2)+" mm":"—")+"، هواء التهوية "+(s.s7?fmt(s.s7.Q,2)+" m³/s":"—")+". غيّر أي مدخل وستتحدث فوراً.",
+   "This lab's dashboard has 14 live KPIs. Right now: σv at axis "+(s.s1?fmt(s.s1.sv,1)+" kPa":"—")+", Q "+(s.s2?fmt(s.s2.q,3):"—")+", RMR "+(s.s2?fmt(s.s2.rmr,0):"—")+", TBM advance "+(s.s3?fmt(s.s3.advD,2)+" m/day":"—")+", Smax "+(s.s5?fmt(s.s5.smax,2)+" mm":"—")+", ventilation air "+(s.s7?fmt(s.s7.Q,2)+" m³/s":"—")+". Change any input and they update at once.");
+ if(has("q وrmr","q and rmr","تصنيف الصخر","rock classification","قسم ٢","section 2"))
+  return L("القسم ٢ في هذا المختبر: Q=(RQD_nom/Jn)(Jr/Ja)(Jw/SRF) مع قاعدة بارتون الاسمية: عند RQD≤10 تُستخدم قيمة اسمية 10 (RQD_nom=10) في النسبة الأولى حتى لا تنهار Q إلى صفر، وفوق 10 يُستخدم RQD كما هو. وRMR جمع تقييمات مكوّناته الستة التي تدخلها بنفسك. قيمك الحالية: Q ‏"+(s.s2?fmt(s.s2.q,3)+" ("+qClass(s.s2.q)+")":"—")+" وRMR ‏"+(s.s2?fmt(s.s2.rmr,0)+" ("+rmrClass(s.s2.rmr)+")":"—")+". تصنيف تعليمي للفرز فقط، لا يحدد تدعيماً.",
+   "Section 2 in this lab: Q=(RQD_nom/Jn)(Jr/Ja)(Jw/SRF) with Barton's nominal rule: when RQD≤10 a nominal value of 10 is used in the first ratio (RQD_nom=10) so Q does not collapse to zero; above 10, RQD is used as entered. RMR is the sum of its six component ratings you enter. Your current values: Q "+(s.s2?fmt(s.s2.q,3)+" ("+qClass(s.s2.q)+")":"—")+" and RMR "+(s.s2?fmt(s.s2.rmr,0)+" ("+rmrClass(s.s2.rmr)+")":"—")+". Educational screening only; it does not set support.");
+ if(has("peck","هبوط","settlement"))
+  return L("هبوط Peck في هذا المختبر (القسم ٥): Smax=(VL/100)·A/(√(2π)·i) مع i=K·z0. بقيمك الحالية Smax ‏"+(s.s5?fmt(s.s5.smax,2)+" mm":"—")+" وi ‏"+(s.s5?fmt(s.s5.i,2)+" m":"—")+" وأقصى ميل "+(s.s5?fmt(s.s5.slope,3)+" mm/m":"—")+". نموذج تجريبي مبسّط موسوم، لا يقيّم أضرار مبانٍ.",
+   "Peck settlement in this lab (section 5): Smax=(VL/100)·A/(√(2π)·i) with i=K·z0. With your current values Smax is "+(s.s5?fmt(s.s5.smax,2)+" mm":"—")+", i is "+(s.s5?fmt(s.s5.i,2)+" m":"—")+", max slope "+(s.s5?fmt(s.s5.slope,3)+" mm/m":"—")+". A labelled simplified empirical model; it does not assess building damage.");
+ if(has("csv","تقارب","convergence"))
+  return L("قسم CSV التقارب في هذا المختبر (القسم ٨): الصق رأساً دقيقاً time_days,convergence_mm وصفوف أرقام بزمن متزايد صارماً ثم اضغط «حلّل CSV». تحصل على انحدار خطي وR² ومعدل تقارب أخير. بياناتك الحالية: "+(s.s8?fmt(s.s8.n,0)+" نقطة، ميل "+fmt(s.s8.slope,4)+" mm/day، R² ‏"+fmt(s.s8.r2,4)+"، المصدر "+csvOriginLabel(s.s8.origin):"لا تحليل صالح بعد")+". العيّنة الافتراضية اصطناعية موسومة.",
+   "The convergence CSV section in this lab (section 8): paste the exact header time_days,convergence_mm and numeric rows in strictly increasing time, then press Analyse CSV. You get a linear regression, R² and a recent convergence rate. Your current data: "+(s.s8?fmt(s.s8.n,0)+" points, slope "+fmt(s.s8.slope,4)+" mm/day, R² "+fmt(s.s8.r2,4)+", origin "+csvOriginLabel(s.s8.origin):"no valid analysis yet")+". The default sample is labelled synthetic.");
+ if(has("tbm","حفر","excavation","دفع","thrust"))
+  return L("قسم TBM في هذا المختبر (القسم ٣): F=p·A وT=k·D³ بمعامل k تجريبي تدخله وP=2πNT/60. قيمك الحالية: دفع "+(s.s3?fmt(s.s3.F,0)+" kN":"—")+"، عزم "+(s.s3?fmt(s.s3.T,0)+" kN·m":"—")+"، قدرة "+(s.s3?fmt(s.s3.P,0)+" kW":"—")+"، تقدّم "+(s.s3?fmt(s.s3.advD,2)+" m/day":"—")+".",
+   "The TBM section in this lab (section 3): F=p·A, T=k·D³ with your empirical k, P=2πNT/60. Your current values: thrust "+(s.s3?fmt(s.s3.F,0)+" kN":"—")+", torque "+(s.s3?fmt(s.s3.T,0)+" kN·m":"—")+", power "+(s.s3?fmt(s.s3.P,0)+" kW":"—")+", advance "+(s.s3?fmt(s.s3.advD,2)+" m/day":"—")+".");
+ if(has("بطانة","lining","قطاع","segment"))
+  return L("قسم البطانة في هذا المختبر (القسم ٤): ضغط أرضي مبسّط موسوم (ارتخاء Terzaghi ‏α·D أو غطاء كامل)، إجهاد طوقي pR/t وانحناء βpR². قيمك الحالية: p ‏"+(s.s4?fmt(s.s4.p,1)+" kPa":"—")+"، إجهاد مركّب "+(s.s4?fmt(s.s4.comb,3)+" MPa":"—")+"، عامل تعليمي "+(s.s4?fmt(s.s4.fs,2):"—")+". ليس تصميم قطاعات.",
+   "The lining section in this lab (section 4): labelled simplified ground pressure (Terzaghi loosening α·D or full overburden), hoop stress pR/t and bending βpR². Your current values: p "+(s.s4?fmt(s.s4.p,1)+" kPa":"—")+", combined stress "+(s.s4?fmt(s.s4.comb,3)+" MPa":"—")+", educational factor "+(s.s4?fmt(s.s4.fs,2):"—")+". Not segment design.");
+ if(has("إجهاد","stress","غطاء","cover","قسم ١","section 1"))
+  return L("قسم الإجهاد في هذا المختبر (القسم ١): σv=γ·z وσh=K0·σv وu=γw·Hw. قيمك الحالية عند المحور: σv ‏"+(s.s1?fmt(s.s1.sv,1)+" kPa":"—")+"، σh ‏"+(s.s1?fmt(s.s1.sh,1)+" kPa":"—")+"، u ‏"+(s.s1?fmt(s.s1.u,1)+" kPa":"—")+"، C/D ‏"+(s.s1?fmt(s.s1.coverRatio,2):"—")+". بلا تقوّس ولا طبقات.",
+   "The stress section in this lab (section 1): σv=γ·z, σh=K0·σv, u=γw·Hw. Your current axis values: σv "+(s.s1?fmt(s.s1.sv,1)+" kPa":"—")+", σh "+(s.s1?fmt(s.s1.sh,1)+" kPa":"—")+", u "+(s.s1?fmt(s.s1.u,1)+" kPa":"—")+", C/D "+(s.s1?fmt(s.s1.coverRatio,2):"—")+". No arching or layering.");
+ if(has("goodman","مياه جوفية","groundwater","تدفق","inflow"))
+  return L("قسم Goodman في هذا المختبر (القسم ٦): Q=2πkH/ln(2H/r) لكل متر. قيمك الحالية: "+(s.s6?fmt(s.s6.qDayM,3)+" m³/day/m":"—")+" وإجمالي "+(s.s6?fmt(s.s6.qTotDay,0)+" m³/day":"—")+". حساس جداً لـk — مرتبة حجم تعليمية فقط.",
+   "The Goodman section in this lab (section 6): Q=2πkH/ln(2H/r) per metre. Your current values: "+(s.s6?fmt(s.s6.qDayM,3)+" m³/day/m":"—")+", total "+(s.s6?fmt(s.s6.qTotDay,0)+" m³/day":"—")+". Extremely sensitive to k — educational order of magnitude only.");
+ if(has("تهوية","ventilation","atkinson","مروحة","fan"))
+  return L("قسم التهوية في هذا المختبر (القسم ٧): Q من معدلات مدخلة موسومة للعمال والديزل، p=R·Q². قيمك الحالية: Q ‏"+(s.s7?fmt(s.s7.Q,2)+" m³/s":"—")+"، سرعة "+(s.s7?fmt(s.s7.vel,3)+" m/s":"—")+"، فقد ضغط "+(s.s7?fmt(s.s7.p,1)+" Pa":"—")+"، قدرة مروحة "+(s.s7?fmt(s.s7.pf,2)+" kW":"—")+".",
+   "The ventilation section in this lab (section 7): Q from labelled input rates for workers and diesel, p=R·Q². Your current values: Q "+(s.s7?fmt(s.s7.Q,2)+" m³/s":"—")+", velocity "+(s.s7?fmt(s.s7.vel,3)+" m/s":"—")+", pressure loss "+(s.s7?fmt(s.s7.p,1)+" Pa":"—")+", fan power "+(s.s7?fmt(s.s7.pf,2)+" kW":"—")+".");
+ if(has("كيف أستخدم","how do i use","طريقة الاستخدام","هذا المختبر","this lab","المشروع","the project"))
+  return L("هذا المختبر (LAB 65) ثمانية أقسام: إجهاد موقعي، تصنيف Q/RMR، حفر TBM، بطانة قطاعية، هبوط Peck، تدفق Goodman، تهوية، وCSV تقارب — فوقها لوحة ١٤ مؤشراً حياً وتصدير CSV/JSON. عدّل أي مدخل وتتحدث النتائج والرسوم فوراً. تعليمي فقط، ليس تصميم نفق ولا تقييم سلامة.",
+   "This lab (LAB 65) has eight sections: in-situ stress, Q/RMR classification, TBM excavation, segmental lining, Peck settlement, Goodman inflow, ventilation and convergence CSV — with a 14-KPI live dashboard and CSV/JSON export above them. Change any input and results and charts update at once. Educational only, not tunnel design or a safety assessment.");
+ return null;
+}
+function isSafetyRequest(q){
+ /* Context-scoped guard with plain substring checks (no greedy regex, no ReDoS):
+    a design/safety/support intent only counts with tunnel/underground context,
+    so innocent requests (design a logo, is my password safe) pass through. */
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ const strong=has("code compliance","certify","شهادة سلامة","مطابقة كود","اعتماد سلامة");
+ if(strong)return true;
+ const context=has("tunnel","underground","lining","excavation","support","construction",
+  "نفق","أنفاق","منشأ","تحت الأرض","بطانة","تدعيم","حفر النفق","إنشاء النفق");
+ if(!context)return false;
+ return has("safe","safety","approve","final design","design","install","calculate","how much support",
+  "آمن","سلامة","اعتمد","صمم","صمّم","تصميم","احسب","ركّب","اركب","نهائي");
+}
+function isLabQuestion(q){
+ /* Local routing only for lab/live-data questions: require lab context or a
+    dashboard/section reference so general questions with similar words
+    (e.g. history of tunnels, what is stress) are not hijacked. */
+ const context=/(هذا المختبر|المختبر|لوحة التحكم|قسم|قيمتي|قيمي الحالية|مؤشر|lab 65|this lab|dashboard|section \d|my current|my values|kpi)/.test(q);
+ return context&&sabLocal(q)!==null;
+}
+async function sabAsk(text){
+ const q=String(text||"").trim().slice(0,2000);
+ if(!q){
+  sabAdd(L("اكتب سؤالك أولاً ثم اضغط إرسال — أو اختر أحد الأسئلة المقترحة.","Type your question first, then press Send — or pick a suggested question."),"bot");
+  return;
+ }
+ if(sabInFlight){
+  sabAdd(L("لحظة — ما زلت أعمل على رسالتك السابقة.","One moment — I am still working on your previous message."),"bot");
+  return;
+ }
+ sabInFlight=true;$("sabSendBtn").disabled=true;
+ let timer=null;
+ try{
+  sabAdd(q,"user");
+  const ql=q.toLowerCase();
+  if(isSafetyRequest(ql)){
+   sabAdd(L("ما أقدر أعتمد تصميم نفق حقيقي أو سلامته أو مطابقة كود، ولا أحدد تدعيماً للتركيب — هذا المختبر تعليمي بنماذج مبسّطة موسومة فقط، والقرارات الحقيقية تحتاج مهندساً مرخّصاً وتحقيقاً موقعياً. أقدر أشرح لك أي قسم أو مؤشر هنا بقيمك الحية.",
+    "I can't approve a real tunnel design, its safety or code compliance, or specify support to install — this lab is educational with labelled simplified models only, and real decisions need a licensed engineer and site investigation. I can explain any section or KPI here with your live values."),"bot");
+   return;
+  }
+  if(isLabQuestion(ql)){sabAdd(sabLocal(ql),"bot");return;}
+  const thinking=sabAdd(L("جاي تشتغل…","Working…"),"bot");
+  try{
+   const ctrl=new AbortController();timer=setTimeout(()=>ctrl.abort(),30000);
+   const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+    method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
+    body:JSON.stringify({message:q,project:"LAB 65 Tunnel & Underground Engineering Lab",lang:lang})});
+   const data=await res.json().catch(()=>null);
+   const reply=data&&typeof data.reply==="string"?data.reply.trim():"";
+   if(!res.ok||!reply)throw new Error("empty");
+   thinking.textContent=reply;
+  }catch(e){
+   thinking.textContent=L("عذراً، خدمة الأسئلة العامة غير متاحة الآن. أسئلة هذا المختبر أجيب عنها محلياً فوراً — جرّب أحد الأسئلة المقترحة.",
+    "Sorry, the general-question service is unavailable right now. Questions about this lab I answer locally at once — try a suggested question.");
+  }
+ }finally{
+  if(timer!==null)clearTimeout(timer);
+  sabInFlight=false;$("sabSendBtn").disabled=false;
+  $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+ }
+}
+$("sabForm").addEventListener("submit",e=>{
+ e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";sabAsk(v);
+});
+$("sabFab").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=p.classList.toggle("open");
+ $("sabFab").setAttribute("aria-expanded",String(open));
+ if(open&&!$("sabMsgs").children.length)
+  sabAdd(L("أهلاً! أنا صابونة AI. اسألني عن أقسام هذا المختبر ومؤشرات لوحتك الحية — أجيب محلياً من بياناتك. الأسئلة العامة أرسلها لخدمة صابونة.",
+   "Hello! I am Sabouna AI. Ask me about this lab's sections and your live dashboard KPIs — I answer locally from your data. General questions go to the Sabouna service."),"bot");
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{
+ $("sabPanel").classList.remove("open");$("sabFab").setAttribute("aria-expanded","false");$("sabFab").focus();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))$("sabClose").click();
+});
+/* ---- init ---- */
+$("csvText").value=SAMPLE_CSV;
+renderChips();
+computeAll();
+analyseCsv();
+logEvent("فُتح LAB 65 وحُسبت المؤشرات الأربعة عشر من المدخلات الافتراضية؛ بيانات التقارب عيّنة اصطناعية موسومة.",
+ "LAB 65 opened; 14 KPIs computed from default inputs; convergence data is a labelled synthetic sample.");
+startHero();
+</script>
+</body>
+</html>
